@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1508">
+<title>اديني عقلك — اتجاه ٢: الساحة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{
+  --sand:#f0d9b0; --sand-d:#a9814d; --bronze:#c98b3a; --ember:#ff9a3c;
+  --plate:linear-gradient(180deg,rgba(72,48,28,.94),rgba(34,20,12,.97));
+}
+body{background:#0d0803}
+.app{background:#170e07}
+.scroller{height:100%}
+
+/* ---------- scoreboard ---------- */
+.board{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(10px + env(safe-area-inset-top)) 12px 10px;
+  background:linear-gradient(180deg,#2b1a0d,#1a0f07);border-bottom:1px solid rgba(201,139,58,.45);
+  box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.board::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;
+  background:repeating-linear-gradient(90deg,rgba(201,139,58,.5) 0 14px,transparent 14px 28px)}
+.who2{display:flex;align-items:center;gap:8px}
+.who2 .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;
+  background:linear-gradient(160deg,#8a5a2a,#3a2110);border:1.5px solid var(--bronze);font-size:15px;color:#ffe9c4}
+.who2 .nm{font-size:12.5px;font-weight:800;line-height:1.2}
+.who2 .lv{font-size:10px;color:var(--sand);opacity:.75;font-weight:700}
+.stats{display:flex;gap:7px}
+.stat{display:flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:9px;
+  background:rgba(0,0,0,.45);border:1px solid rgba(201,139,58,.4);font-size:12px;font-weight:800;color:#ffe9c4}
+.stat .plus{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;
+  color:#2b1500;background:linear-gradient(180deg,#ffdf9e,#c98b3a)}
+.stat.streak{color:#ffc38a}
+
+/* ---------- hero ---------- */
+.hero2{position:relative;height:376px;overflow:hidden}
+.hero2 img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero2::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(100% 55% at 50% 22%,rgba(255,180,90,.22),transparent 60%),
+             linear-gradient(180deg,rgba(23,14,7,.55),transparent 24%,rgba(23,14,7,.5) 74%,#170e07 99%)}
+.crest{position:absolute;z-index:3;left:0;right:0;top:74px;text-align:center}
+.crest .logo{font-family:'Lalezar',cursive;font-size:47px;line-height:1;letter-spacing:1px;
+  background:linear-gradient(180deg,#fff6dc 8%,#ffd98a 42%,#c98b3a 74%,#8a5a24 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #3d2409) drop-shadow(0 10px 18px rgba(0,0,0,.75))}
+.crest .tag{margin-top:6px;font-size:11.5px;font-weight:800;color:#ffe3b8;letter-spacing:2px;opacity:.9;
+  text-shadow:0 2px 6px #000}
+.laurel{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px}
+.laurel i{display:block;width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--bronze))}
+.laurel i:last-child{background:linear-gradient(270deg,transparent,var(--bronze))}
+.laurel span{font-size:10px;font-weight:900;color:var(--sand);letter-spacing:3px;opacity:.8}
+
+/* ---------- gate CTA ---------- */
+.sect2{padding:0 16px 112px;position:relative;z-index:3}
+.gate{position:relative;margin-top:-18px}
+.btn2{position:relative;width:100%;height:92px;background-image:url('art/btn.webp');background-size:100% 100%;
+  background-repeat:no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:transform .12s}
+.btn2:active{transform:scale(.975)}
+.btn2 .t{font-family:'Lalezar',cursive;font-size:27px;color:#3a2210;line-height:1.1;
+  text-shadow:0 1px 0 rgba(255,240,210,.7)}
+.btn2 .s{font-size:10.5px;font-weight:800;color:#5a3a1c;opacity:.9}
+.gates{display:flex;gap:10px;margin-top:10px}
+.arch{flex:1;height:62px;border-radius:10px 10px 16px 16px;display:flex;align-items:center;justify-content:center;
+  gap:8px;font-size:13px;font-weight:800;color:#ffe9c4;background:var(--plate);
+  border:1px solid rgba(201,139,58,.45);border-top-width:3px;border-top-color:rgba(255,196,120,.55);
+  box-shadow:inset 0 2px 0 rgba(255,220,160,.14),0 6px 16px rgba(0,0,0,.45)}
+.arch:active{transform:translateY(1px)}
+.arch img{width:22px;height:22px;object-fit:contain;opacity:.95}
+
+/* ---------- rail ---------- */
+.head2{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px}
+.head2 h2{margin:0;font-family:'Lalezar',cursive;font-size:22px;color:#ffe9c4;letter-spacing:.5px;
+  text-shadow:0 2px 0 #40260d}
+.head2 .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,139,58,.6),transparent)}
+.head2 .cnt{font-size:11px;font-weight:800;color:var(--bronze)}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scroll-snap-type:x mandatory;
+  scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tab{flex:0 0 132px;scroll-snap-align:start;position:relative;aspect-ratio:3/4;
+  background-image:url('art/frame.webp');background-size:100% 100%;background-repeat:no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14% 10%}
+.tab:active{transform:scale(.96)}
+.tab img{width:86%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.65))}
+.tab b{font-size:12px;font-weight:900;color:#ffeccb;text-align:center;line-height:1.15;padding:0 2px}
+.tab i{font-style:normal;font-size:9.5px;font-weight:800;color:#d9b184;opacity:.85}
+.tab .flag{position:absolute;top:6px;right:6px;font-size:9px;font-weight:900;color:#2b1500;padding:2px 7px;
+  border-radius:99px;background:linear-gradient(180deg,#ffdf9e,#c98b3a)}
+
+/* ---------- feature banner ---------- */
+.ban2{position:relative;width:100%;height:126px;margin-top:16px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(201,139,58,.5);box-shadow:0 12px 26px rgba(0,0,0,.55)}
+.ban2 img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.ban2 .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+  background:linear-gradient(270deg,rgba(23,14,7,.95) 26%,rgba(23,14,7,.25) 70%,rgba(23,14,7,0))}
+.ban2 b{display:block;font-family:'Lalezar',cursive;font-size:21px;color:#fff0d2;text-shadow:0 2px 6px #000}
+.ban2 span{font-size:10.5px;font-weight:800;opacity:.85}
+.ban2 .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#2b1500;
+  background:linear-gradient(180deg,#ffdf9e,#c98b3a);box-shadow:0 5px 0 #7a4d16,0 10px 18px rgba(0,0,0,.5)}
+
+/* ---------- podium ---------- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:6px 0 0}
+.pod{flex:1;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  gap:3px;padding:8px 4px 10px;background:linear-gradient(180deg,rgba(72,48,28,.9),rgba(34,20,12,.95));
+  border:1px solid rgba(201,139,58,.4);border-bottom:0}
+.pod .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;
+  background:linear-gradient(160deg,#8a5a2a,#3a2110);border:1.5px solid var(--bronze);color:#ffe9c4}
+.pod b{font-size:11.5px;font-weight:900;color:#ffeccb}
+.pod i{font-style:normal;font-size:10px;color:var(--bronze);font-weight:800}
+.pod.p1{height:104px;border-color:rgba(255,215,122,.75);box-shadow:0 -6px 20px rgba(255,170,70,.25)}
+.pod.p2{height:86px}.pod.p3{height:74px}
+.pod .rank{font-size:9px;font-weight:900;color:#2b1500;padding:1px 7px;border-radius:99px;
+  background:linear-gradient(180deg,#ffdf9e,#c98b3a)}
+
+/* ---------- sheet / sub ---------- */
+.sheet{background:linear-gradient(180deg,rgba(58,36,20,.99),rgba(24,14,8,.99));
+  border-radius:22px 22px 0 0;border-top:2px solid rgba(201,139,58,.6);box-shadow:0 -20px 60px rgba(0,0,0,.75)}
+.btn-solid{background-image:url('art/btn.webp');background-size:100% 100%;background-repeat:no-repeat;
+  background-color:transparent;box-shadow:none;height:80px;color:#3a2210;font-family:'Lalezar',cursive;
+  font-size:22px;text-shadow:0 1px 0 rgba(255,240,210,.7);display:grid;place-items:center}
+.btn-ghost{color:#ffe9c4;border-color:rgba(201,139,58,.45);background:rgba(201,139,58,.1);border-radius:12px}
+.gsh-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gsh-top img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.gsh-top h3{margin:0;font-size:19px}
+.sub{background:linear-gradient(180deg,#241408,#170e07 42%,#120a05)}
+.sub .shead{background:linear-gradient(180deg,rgba(36,20,8,.98),rgba(36,20,8,.85))}
+.sub .shead h2{font-family:'Lalezar',cursive;font-weight:400;font-size:22px;color:#ffe9c4}
+.back{border-radius:10px;background:rgba(201,139,58,.14);border:1px solid rgba(201,139,58,.4)}
+.li{background:rgba(201,139,58,.07);border:1px solid rgba(201,139,58,.22);border-radius:12px}
+.li .av{background:linear-gradient(160deg,#8a5a2a,#3a2110);border:1px solid var(--bronze);border-radius:12px}
+.daily{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.day{aspect-ratio:1/1.1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:11px;font-weight:800;background:rgba(201,139,58,.08);border:1px solid rgba(201,139,58,.25)}
+.day b{font-size:15px;color:var(--sand)}
+.day.done{opacity:.45}.day.today{border-color:rgba(255,196,120,.7);background:rgba(201,139,58,.18)}
+.claimbtn{margin:16px 14px 0;width:calc(100% - 28px);padding:14px;border-radius:12px;font-weight:900;font-size:14px;
+  color:#2b1500;background:linear-gradient(180deg,#ffdf9e,#c98b3a);box-shadow:0 5px 0 #7a4d16}
+.packs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.pack{aspect-ratio:1/1.15;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;background:var(--plate);border:1px solid rgba(201,139,58,.35)}
+.pack b{font-size:18px;font-weight:900;color:#ffe9c4}
+.pack span{font-size:10px;opacity:.7;font-weight:700}
+.pack i{font-style:normal;font-size:10.5px;font-weight:900;color:#2b1500;margin-top:4px;padding:2px 8px;border-radius:99px;
+  background:linear-gradient(180deg,#ffdf9e,#c98b3a)}
+.codein{width:100%;margin-top:8px;padding:15px;border-radius:12px;text-align:center;font-size:22px;font-weight:900;
+  letter-spacing:10px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(201,139,58,.4)}
+.codein::placeholder{letter-spacing:0;font-size:14px;opacity:.4;font-weight:700}
+
+/* ---------- tabbar ---------- */
+.tabbar{background-image:url('art/nav.webp');height:96px;padding:0 6px 4px;background-size:100% 100%}
+.tabbar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;z-index:-1;
+  background:linear-gradient(180deg,transparent,#120a05 62%)}
+.tabbar .tb{padding-bottom:2px;justify-content:flex-end}
+.tabbar .tb img{width:27px;height:27px;margin-bottom:2px}
+.tabbar .tb span{font-size:10px;color:#ffe9c4}
+.modal .box{background:linear-gradient(180deg,rgba(58,36,20,.98),rgba(20,12,6,.98));
+  border-color:rgba(201,139,58,.5);border-radius:18px}
+.spin{border-color:rgba(201,139,58,.2);border-top-color:#ffb964}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scroller">
+    <div class="board">
+      <div class="who2"><span class="av">م</span><span><span class="nm">ميدو</span><br><span class="lv">مستوى ٧</span></span></div>
+      <div class="stats">
+        <span class="stat streak"><svg width="12" height="14" viewBox="0 0 24 24" fill="#ff9a3c"><path d="M12 2s5 5.2 5 9a5 5 0 0 1-10 0c0-1.4.5-2.6 1.2-3.7C9 9.6 10 11 11 11.6 10.4 8.4 12 4.6 12 2z"/></svg> ٤</span>
+        <button class="stat" data-act="store">104,688 <span class="plus">+</span></button>
+      </div>
+    </div>
+
+    <header class="hero2">
+      <img class="bg" src="art/hero.webp" alt="">
+      <div class="crest">
+        <div class="logo">اديني عقلك</div>
+        <div class="tag">لو كان عندك</div>
+        <div class="laurel"><i></i><span>ساحة العقول</span><i></i></div>
+      </div>
+    </header>
+
+    <main class="sect2">
+      <div class="gate">
+        <button class="btn2" data-act="quick"><span class="t">ادخل الساحة</span><span class="s">خصم عشوائي في ١٠ ثواني</span></button>
+        <div class="gates">
+          <button class="arch" data-act="create">مع أصحابك</button>
+          <button class="arch" data-tab="tour">بطولة الأسبوع</button>
+        </div>
+      </div>
+
+      <button class="ban2" data-act="arena">
+        <img src="../assets/ic-arena.webp" alt="">
+        <div class="ov"><div><b>امسك نفسك</b><span>آخر واحد يقف ياخد الكل</span></div><span class="go">▶</span></div>
+      </button>
+
+      <div class="head2"><h2>ألعاب الساحة</h2><span class="ln"></span><span class="cnt">٦ ألعاب</span></div>
+      <div class="rail">
+        <button class="tab" data-game="فك السهام" data-icon="../assets/ic-arrows.webp" data-meta="ألغاز سريعة — ٢٬٤٠٠ لاعب">
+          <span class="flag">جديد</span><img src="../assets/ic-arrows.webp" alt=""><b>فك السهام</b><i>ألغاز</i></button>
+        <button class="tab" data-game="مزاد الكورة" data-icon="../assets/ic-auction.webp" data-meta="مزاد لاعبين مباشر">
+          <img src="../assets/ic-auction.webp" alt=""><b>مزاد الكورة</b><i>مباشر</i></button>
+        <button class="tab" data-game="دماغك فين" data-icon="../assets/ic-party.webp" data-meta="معلومات عامة مع أصحابك">
+          <img src="../assets/ic-party.webp" alt=""><b>دماغك فين</b><i>معلومات</i></button>
+        <button class="tab" data-game="يا تصيب يا تخيب" data-icon="../assets/ic-wheel.webp" data-meta="عجلة الحظ">
+          <img src="../assets/ic-wheel.webp" alt=""><b>يا تصيب يا تخيب</b><i>حظ</i></button>
+        <button class="tab" data-game="كنوز العجوز" data-icon="../assets/ic-chest.webp" data-meta="٣ صناديق كل يوم">
+          <img src="../assets/ic-chest.webp" alt=""><b>كنوز العجوز</b><i>حظ</i></button>
+        <button class="tab" data-game="سخن عقلك" data-icon="../assets/ic-quiz.webp" data-meta="دقيقة واحدة">
+          <img src="../assets/ic-quiz.webp" alt=""><b>سخن عقلك</b><i>تحدي</i></button>
+      </div>
+
+      <div class="head2"><h2>بطولة الأسبوع</h2><span class="ln"></span><span class="cnt">بتخلص الجمعة</span></div>
+      <div class="podium">
+        <div class="pod p2"><span class="rank">٢</span><span class="av">ك</span><b>كريم</b><i>10,950</i></div>
+        <div class="pod p1"><span class="rank">١</span><span class="av">ت</span><b>توتة</b><i>12,400</i></div>
+        <div class="pod p3"><span class="rank">٣</span><span class="av">ه</span><b>هع</b><i>9,300</i></div>
+      </div>
+    </main>
+  </div>
+
+  <section class="sub" data-sub="friends">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>الأصدقاء</h2><button class="back" data-act="friends-add">+</button></div>
+    <div class="li"><span class="av">س</span><span class="nm">سارة<br><span class="mt">بتلعب «فك السهام»</span></span><span class="dot"></span></div>
+    <div class="li"><span class="av">ح</span><span class="nm">حسام<br><span class="mt">آخر مرة من ساعتين</span></span><span class="dot"></span></div>
+    <div class="li"><span class="av">ن</span><span class="nm">نور<br><span class="mt">مستوى ٤</span></span></div>
+    <button class="btn-ghost" style="margin:16px 14px 0;width:calc(100% - 28px)" data-act="friends-add">أضف صاحب بكود الدعوة</button>
+  </section>
+
+  <section class="sub" data-sub="tour">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>البطولة</h2><span class="mt">بتخلص الجمعة</span></div>
+    <div class="li"><span class="av">١</span><span class="nm">توتة<br><span class="mt">١٢٬٤٠٠ نقطة</span></span></div>
+    <div class="li"><span class="av">٢</span><span class="nm">كريم<br><span class="mt">١٠٬٩٥٠ نقطة</span></span></div>
+    <div class="li"><span class="av">٣</span><span class="nm">هع<br><span class="mt">٩٬٣٠٠ نقطة</span></span></div>
+    <div class="li"><span class="av">٤</span><span class="nm">أنت<br><span class="mt">٨٬١٠٠ نقطة</span></span></div>
+  </section>
+
+  <section class="sub" data-sub="rewards">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>المكافآت</h2></div>
+    <div class="daily">
+      <div class="day done"><b>✓</b>اليوم ١</div><div class="day done"><b>✓</b>اليوم ٢</div>
+      <div class="day today"><b>٥٠</b>اليوم ٣</div><div class="day"><b>٨٠</b>اليوم ٤</div>
+      <div class="day"><b>١٢٠</b>اليوم ٥</div><div class="day"><b>١٥٠</b>اليوم ٦</div>
+      <div class="day"><b>٣٠٠</b>اليوم ٧</div><div class="day"><b>?</b>بونص</div>
+    </div>
+    <button class="claimbtn" data-act="claim">استلم ٥٠ كوين</button>
+  </section>
+
+  <section class="sub" data-sub="shop">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>المتجر</h2></div>
+    <div class="li"><span class="av">ع</span><span class="nm">٢٠٠ كوين<br><span class="mt">EGP 25</span></span><button class="btn-ghost" style="padding:8px 14px;width:auto">اشتري</button></div>
+    <div class="li"><span class="av">ع</span><span class="nm">٦٠٠ كوين<br><span class="mt">EGP 60</span></span><button class="btn-ghost" style="padding:8px 14px;width:auto">اشتري</button></div>
+    <div class="li"><span class="av">ب</span><span class="nm">برواز «المحارب»<br><span class="mt">٣٠٠ كوين</span></span><button class="btn-ghost" style="padding:8px 14px;width:auto">اشتري</button></div>
+  </section>
+
+  <nav class="tabbar">
+    <button class="tb on" data-tab="home"><img src="../assets/tab-crown.webp" alt=""><span>الرئيسية</span></button>
+    <button class="tb" data-tab="friends"><img src="../assets/tab-friends.webp" alt=""><span>الأصدقاء</span></button>
+    <button class="tb" data-tab="tour"><img src="../assets/tab-trophy.webp" alt=""><span>البطولة</span></button>
+    <button class="tb" data-tab="rewards"><img src="../assets/tab-gift.webp" alt=""><span>المكافآت</span></button>
+    <button class="tb" data-tab="shop"><img src="../assets/tab-shop.webp" alt=""><span>المتجر</span></button>
+  </nav>
+
+  <div class="scrim"></div>
+  <div class="sheet"><div class="grab"></div><div class="sheet-body"></div></div>
+</div>
+<script src="../shared/app.js"></script>
+</body>
+</html>

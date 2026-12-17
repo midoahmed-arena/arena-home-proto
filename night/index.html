@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<title>اديني عقلك — اتجاه ٣: ليل القاهرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{
+  --teal:#2ff0d6; --mag:#ff3d81; --gold:#ffc94a;
+  --glass:linear-gradient(180deg,rgba(24,34,52,.86),rgba(10,16,28,.92));
+}
+body{background:#03050b}
+.app{background:#070b16}
+.scroller{height:100%;position:relative;z-index:2}
+.app::before{content:'';position:fixed;inset:0;background:url('art/hero.webp') center/cover;opacity:.14;pointer-events:none;z-index:0}
+
+/* ---------- app bar ---------- */
+.bar{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 8px}
+.who3{display:flex;align-items:center;gap:9px}
+.who3 .av{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:14px;
+  color:#04121a;background:linear-gradient(160deg,#5df3dc,#1a9c8c);
+  box-shadow:0 0 0 1.5px rgba(47,240,214,.55),0 0 18px rgba(47,240,214,.35)}
+.who3 .nm{font-size:12.5px;font-weight:800;line-height:1.2}
+.who3 .lv{font-size:10px;font-weight:700;color:var(--teal);opacity:.85}
+.w3{display:flex;align-items:center;gap:7px}
+.pill3{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:11px;font-size:12px;
+  font-weight:800;background:rgba(12,22,38,.85);border:1px solid rgba(47,240,214,.35);
+  box-shadow:0 0 14px rgba(47,240,214,.12)}
+.pill3 .plus{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;
+  color:#04121a;background:linear-gradient(180deg,#7cf7e5,#22b3a0)}
+.iconbtn{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(12,22,38,.85);border:1px solid rgba(255,61,129,.35);box-shadow:0 0 14px rgba(255,61,129,.12)}
+
+/* ---------- neon logo ---------- */
+.sign{position:relative;margin:2px 14px 0;height:96px;background-image:url('art/btn.webp');
+  background-size:100% 100%;background-repeat:no-repeat;display:grid;place-items:center}
+.sign .in{text-align:center;transform:translateY(-2px)}
+.sign .nm{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1;color:#eafffb;
+  text-shadow:0 0 4px #fff,0 0 12px var(--teal),0 0 26px rgba(47,240,214,.75),0 0 46px rgba(255,61,129,.5);
+  animation:flick 6s infinite}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.72}98%{opacity:1}99%{opacity:.86}}
+.sign .tag{margin-top:5px;font-size:10px;font-weight:800;letter-spacing:4px;color:var(--gold);opacity:.85;
+  text-shadow:0 0 10px rgba(255,201,74,.6)}
+
+/* ---------- featured carousel ---------- */
+.hero3{position:relative;height:212px;margin-top:12px}
+.hero3 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero3::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,11,22,.35),transparent 26%,rgba(7,11,22,.5) 74%,#070b16 99%)}
+.carousel{position:absolute;inset:0;display:flex;gap:10px;overflow-x:auto;padding:22px 16px 12px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;z-index:2}
+.carousel::-webkit-scrollbar{display:none}
+.slide{flex:0 0 250px;scroll-snap-align:center;border-radius:18px;overflow:hidden;position:relative;
+  background:var(--glass);border:1px solid rgba(47,240,214,.28);box-shadow:0 12px 28px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.slide::before{content:'';position:absolute;inset:0;opacity:.9;
+  background:radial-gradient(80% 70% at 78% 22%,rgba(47,240,214,.22),transparent 60%),
+             radial-gradient(70% 60% at 12% 90%,rgba(255,61,129,.22),transparent 62%)}
+.slide .ic{position:absolute;top:8px;left:10px;width:62px;height:62px;object-fit:contain;
+  filter:drop-shadow(0 0 14px rgba(47,240,214,.5))}
+.slide b{position:relative;font-size:17px;font-weight:900;color:#eafffb;text-shadow:0 0 12px rgba(47,240,214,.55)}
+.slide span{position:relative;font-size:10.5px;font-weight:700;color:#9fd8d2;margin-top:2px}
+.slide i{position:relative;align-self:flex-start;margin-top:8px;font-style:normal;font-size:11px;font-weight:900;
+  color:#04121a;padding:5px 13px;border-radius:9px;background:linear-gradient(180deg,#7cf7e5,#1fae9c);
+  box-shadow:0 0 16px rgba(47,240,214,.45)}
+.slide.mag{border-color:rgba(255,61,129,.3)}
+.slide.mag::before{background:radial-gradient(80% 70% at 78% 22%,rgba(255,61,129,.24),transparent 60%),
+  radial-gradient(70% 60% at 12% 90%,rgba(255,201,74,.18),transparent 62%)}
+.slide.mag i{background:linear-gradient(180deg,#ffa8c6,#e02462);color:#2a0512;box-shadow:0 0 16px rgba(255,61,129,.45)}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.dots i{width:5px;height:5px;border-radius:99px;background:rgba(47,240,214,.3)}
+.dots i.on{width:16px;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+
+/* ---------- rails ---------- */
+.sect3{padding:0 0 112px}
+.head3{display:flex;align-items:center;gap:9px;margin:20px 14px 10px}
+.head3 h2{margin:0;font-size:15.5px;font-weight:900;color:#eafffb;letter-spacing:.2px}
+.head3 .bar2{width:3px;height:15px;border-radius:99px;background:linear-gradient(180deg,var(--teal),transparent);
+  box-shadow:0 0 10px var(--teal)}
+.head3 .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(47,240,214,.28),transparent)}
+.head3 .more{font-size:11px;font-weight:800;color:var(--teal);opacity:.9}
+.rail3{display:flex;gap:11px;overflow-x:auto;padding:2px 14px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail3::-webkit-scrollbar{display:none}
+.tile3{flex:0 0 116px;scroll-snap-align:start;position:relative;aspect-ratio:3/4;
+  background-image:url('art/frame.webp');background-size:100% 100%;background-repeat:no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13% 9%}
+.tile3:active{transform:scale(.96)}
+.tile3 img{width:84%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 12px rgba(47,240,214,.35))}
+.tile3 b{font-size:11.5px;font-weight:900;color:#dffcf7;text-align:center;line-height:1.15;padding:0 2px}
+.tile3 i{font-style:normal;font-size:9px;font-weight:800;color:var(--gold);opacity:.85}
+.tile3 .new{position:absolute;top:7px;right:7px;font-size:8.5px;font-weight:900;color:#04121a;padding:2px 6px;
+  border-radius:99px;background:linear-gradient(180deg,#7cf7e5,#22b3a0)}
+
+/* ---------- quick actions + sheet + dock ---------- */
+.quick{display:flex;gap:10px;margin:12px 14px 0}
+.q{flex:1;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:12.5px;font-weight:900;color:#dffcf7;background:rgba(12,22,38,.9);
+  border:1px solid rgba(47,240,214,.3);box-shadow:0 0 16px rgba(47,240,214,.1)}
+.q.main{color:#04121a;background:linear-gradient(180deg,#7cf7e5,#1fae9c);border-color:transparent;
+  box-shadow:0 0 22px rgba(47,240,214,.4)}
+.q:active{transform:translateY(1px)}
+.tabbar{background-image:url('art/nav.webp');height:90px;padding:0 10px 6px;background-size:100% 100%;
+  left:8px;right:8px;bottom:6px;border-radius:20px}
+.tabbar::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:20px;
+  background:linear-gradient(180deg,rgba(10,16,28,.55),rgba(5,8,16,.9))}
+.tabbar .tb img{width:25px;height:25px;filter:drop-shadow(0 0 8px rgba(47,240,214,.5)) hue-rotate(150deg) saturate(1.5)}
+.tabbar .tb.on img{filter:drop-shadow(0 0 12px rgba(47,240,214,.9)) hue-rotate(150deg) saturate(1.7)}
+.tabbar .tb span{font-size:9.5px;color:#cfeae7}
+.tabbar .tb.on span{color:var(--teal);text-shadow:0 0 10px rgba(47,240,214,.7)}
+.sheet{background:linear-gradient(180deg,rgba(16,26,42,.99),rgba(6,10,18,.99));border-radius:24px 24px 0 0;
+  border-top:1px solid rgba(47,240,214,.45);box-shadow:0 -20px 60px rgba(0,0,0,.75),0 -1px 22px rgba(47,240,214,.25)}
+.btn-solid{background:linear-gradient(180deg,#7cf7e5,#1fae9c);color:#04121a;box-shadow:0 0 24px rgba(47,240,214,.4)}
+.btn-ghost{color:#cfeae7;border-color:rgba(47,240,214,.28);background:rgba(47,240,214,.07)}
+.gsh-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gsh-top img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(47,240,214,.45))}
+.gsh-top h3{margin:0;font-size:19px}
+.sub{background:linear-gradient(180deg,#0b1424,#070b16 45%,#050810)}
+.sub .shead{background:linear-gradient(180deg,rgba(11,20,36,.98),rgba(11,20,36,.8))}
+.sub .shead h2{font-size:18px}
+.back{border-radius:11px;background:rgba(47,240,214,.08);border:1px solid rgba(47,240,214,.3);color:var(--teal)}
+.li{background:rgba(18,30,48,.7);border:1px solid rgba(47,240,214,.16);border-radius:14px}
+.li .av{border-radius:12px;background:linear-gradient(160deg,#123243,#0a1c28);border:1px solid rgba(47,240,214,.4);
+  color:#9ff6e8}
+.daily{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.day{aspect-ratio:1/1.1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:11px;font-weight:800;background:rgba(18,30,48,.7);border:1px solid rgba(47,240,214,.18)}
+.day b{font-size:15px;color:var(--teal)}
+.day.done{opacity:.45}.day.today{border-color:rgba(47,240,214,.7);box-shadow:0 0 18px rgba(47,240,214,.2)}
+.claimbtn{margin:16px 14px 0;width:calc(100% - 28px);padding:14px;border-radius:14px;font-weight:900;font-size:14px;
+  color:#04121a;background:linear-gradient(180deg,#7cf7e5,#1fae9c);box-shadow:0 0 22px rgba(47,240,214,.35)}
+.packs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.pack{aspect-ratio:1/1.15;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;background:rgba(18,30,48,.85);border:1px solid rgba(47,240,214,.2)}
+.pack b{font-size:18px;font-weight:900;color:#dffcf7}
+.pack span{font-size:10px;opacity:.7;font-weight:700}
+.pack i{font-style:normal;font-size:10.5px;font-weight:900;color:#04121a;margin-top:4px;padding:2px 8px;border-radius:99px;
+  background:linear-gradient(180deg,#7cf7e5,#22b3a0)}
+.codein{width:100%;margin-top:8px;padding:15px;border-radius:14px;text-align:center;font-size:22px;font-weight:900;
+  letter-spacing:10px;color:#fff;background:rgba(47,240,214,.07);border:1px solid rgba(47,240,214,.3)}
+.codein::placeholder{letter-spacing:0;font-size:14px;opacity:.4;font-weight:700}
+.modal .box{background:linear-gradient(180deg,rgba(16,26,42,.99),rgba(6,10,18,.99));
+  border-color:rgba(47,240,214,.4);border-radius:22px;box-shadow:0 0 50px rgba(47,240,214,.15)}
+.spin{border-color:rgba(47,240,214,.18);border-top-color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scroller">
+    <div class="bar">
+      <div class="who3"><span class="av">م</span><span><span class="nm">ميدو</span><br><span class="lv">مستوى ٧</span></span></div>
+      <div class="w3">
+        <button class="pill3" data-act="store">104,688 <span class="plus">+</span></button>
+        <button class="iconbtn" data-act="store"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff3d81" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sign"><div class="in"><div class="nm">اديني عقلك</div><div class="tag">لو كان عندك</div></div></div>
+
+    <div class="hero3">
+      <img class="bg" src="art/hero.webp" alt="">
+      <div class="carousel">
+        <button class="slide" data-game="الفوازير" data-icon="../assets/ic-quiz.webp" data-meta="٧ أسئلة سريعة — كل يوم أسئلة جديدة">
+          <img class="ic" src="../assets/ic-quiz.webp" alt="">
+          <b>الفوازير</b><span>٧ أسئلة… وشوف دماغك فين</span><i>ابدأ</i>
+        </button>
+        <button class="slide mag" data-game="فك السهام" data-icon="../assets/ic-arrows.webp" data-meta="ألغاز سريعة — ٢٬٤٠٠ لاعب">
+          <img class="ic" src="../assets/ic-arrows.webp" alt="">
+          <b>فك السهام</b><span>جديد — مستويات بتفتح</span><i>جرّب</i>
+        </button>
+        <button class="slide" data-act="arena">
+          <img class="ic" src="../assets/ic-arena.webp" alt="">
+          <b>امسك نفسك</b><span>آخر واحد يقف ياخد الكل</span><i>ادخل</i>
+        </button>
+      </div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="quick">
+      <button class="q main" data-act="quick">العب الآن</button>
+      <button class="q" data-act="create">غرفة</button>
+      <button class="q" data-act="code">بكود</button>
+    </div>
+
+    <div class="sect3">
+      <div class="head3"><span class="bar2"></span><h2>ألعاب ذكاء</h2><span class="ln"></span><span class="more">٣ ألعاب</span></div>
+      <div class="rail3">
+        <button class="tile3" data-game="فك السهام" data-icon="../assets/ic-arrows.webp" data-meta="ألغاز سريعة"><span class="new">جديد</span><img src="../assets/ic-arrows.webp" alt=""><b>فك السهام</b><i>ألغاز</i></button>
+        <button class="tile3" data-game="دماغك فين" data-icon="../assets/ic-party.webp" data-meta="معلومات عامة"><img src="../assets/ic-party.webp" alt=""><b>دماغك فين</b><i>معلومات</i></button>
+        <button class="tile3" data-game="سخن عقلك" data-icon="../assets/ic-quiz.webp" data-meta="دقيقة واحدة"><img src="../assets/ic-quiz.webp" alt=""><b>سخن عقلك</b><i>تحدي</i></button>
+      </div>
+
+      <div class="head3"><span class="bar2"></span><h2>ألعاب حظ</h2><span class="ln"></span><span class="more">٢ ألعاب</span></div>
+      <div class="rail3">
+        <button class="tile3" data-game="يا تصيب يا تخيب" data-icon="../assets/ic-wheel.webp" data-meta="عجلة الحظ"><img src="../assets/ic-wheel.webp" alt=""><b>يا تصيب يا تخيب</b><i>حظ</i></button>
+        <button class="tile3" data-game="كنوز العجوز" data-icon="../assets/ic-chest.webp" data-meta="٣ صناديق كل يوم"><img src="../assets/ic-chest.webp" alt=""><b>كنوز العجوز</b><i>حظ</i></button>
+        <button class="tile3" data-game="مزاد الكورة" data-icon="../assets/ic-auction.webp" data-meta="مزاد مباشر"><img src="../assets/ic-auction.webp" alt=""><b>مزاد الكورة</b><i>مباشر</i></button>
+      </div>
+
+      <div class="head3"><span class="bar2"></span><h2>مع أصحابك</h2><span class="ln"></span></div>
+      <div class="quick" style="margin-top:0">
+        <button class="q" data-game="تحدي صاحبك" data-icon="../assets/ic-arrows.webp" data-meta="ابعته لينك ويتحداكم">تحدي صاحبك</button>
+        <button class="q" data-game="تحليل شخصيتك" data-icon="../assets/ic-party.webp" data-meta="جاوب ١٢ سؤال">تحليل شخصيتك</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="sub" data-sub="friends">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>الأصدقاء</h2><button class="back" data-act="friends-add">+</button></div>
+    <div class="li"><span class="av">س</span><span class="nm">سارة<br><span class="mt">بتلعب «فك السهام»</span></span><span class="dot"></span></div>
+    <div class="li"><span class="av">ح</span><span class="nm">حسام<br><span class="mt">آخر مرة من ساعتين</span></span><span class="dot"></span></div>
+    <div class="li"><span class="av">ن</span><span class="nm">نور<br><span class="mt">مستوى ٤</span></span></div>
+    <button class="btn-ghost" style="margin:16px 14px 0;width:calc(100% - 28px)" data-act="friends-add">أضف صاحب بكود الدعوة</button>
+  </section>
+
+  <section class="sub" data-sub="tour">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>البطولة</h2><span class="mt">بتخلص الجمعة</span></div>
+    <div class="li"><span class="av">١</span><span class="nm">توتة<br><span class="mt">١٢٬٤٠٠ نقطة</span></span></div>
+    <div class="li"><span class="av">٢</span><span class="nm">كريم<br><span class="mt">١٠٬٩٥٠ نقطة</span></span></div>
+    <div class="li"><span class="av">٣</span><span class="nm">هع<br><span class="mt">٩٬٣٠٠ نقطة</span></span></div>
+    <div class="li"><span class="av">٤</span><span class="nm">أنت<br><span class="mt">٨٬١٠٠ نقطة</span></span></div>
+  </section>
+
+  <section class="sub" data-sub="rewards">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>المكافآت</h2></div>
+    <div class="daily">
+      <div class="day done"><b>✓</b>اليوم ١</div><div class="day done"><b>✓</b>اليوم ٢</div>
+      <div class="day today"><b>٥٠</b>اليوم ٣</div><div class="day"><b>٨٠</b>اليوم ٤</div>
+      <div class="day"><b>١٢٠</b>اليوم ٥</div><div class="day"><b>١٥٠</b>اليوم ٦</div>
+      <div class="day"><b>٣٠٠</b>اليوم ٧</div><div class="day"><b>?</b>بونص</div>
+    </div>
+    <button class="claimbtn" data-act="claim">استلم ٥٠ كوين</button>
+  </section>
+
+  <section class="sub" data-sub="shop">
+    <div class="shead"><button class="back" data-sub-back>‹</button><h2>المتجر</h2></div>
+    <div class="li"><span class="av">ع</span><span class="nm">٢٠٠ كوين<br><span class="mt">EGP 25</span></span><button class="btn-ghost" style="padding:8px 14px;width:auto">اشتري</button></div>
+    <div class="li"><span class="av">ع</span><span class="nm">٦٠٠ كوين<br><span class="mt">EGP 60</span></span><button class="btn-ghost" style="padding:8px 14px;width:auto">اشتري</button></div>
+    <div class="li"><span class="av">ب</span><span class="nm">برواز «نيون»<br><span class="mt">٣٠٠ كوين</span></span><button class="btn-ghost" style="padding:8px 14px;width:auto">اشتري</button></div>
+  </section>
+
+  <nav class="tabbar">
+    <button class="tb on" data-tab="home"><img src="../assets/tab-crown.webp" alt=""><span>الرئيسية</span></button>
+    <button class="tb" data-tab="friends"><img src="../assets/tab-friends.webp" alt=""><span>الأصدقاء</span></button>
+    <button class="tb" data-tab="tour"><img src="../assets/tab-trophy.webp" alt=""><span>البطولة</span></button>
+    <button class="tb" data-tab="rewards"><img src="../assets/tab-gift.webp" alt=""><span>المكافآت</span></button>
+    <button class="tb" data-tab="shop"><img src="../assets/tab-shop.webp" alt=""><span>المتجر</span></button>
+  </nav>
+
+  <div class="scrim"></div>
+  <div class="sheet"><div class="grab"></div><div class="sheet-body"></div></div>
+</div>
+<script src="../shared/app.js"></script>
+</body>
+</html>
