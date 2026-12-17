@@ -53,10 +53,10 @@ body{background:#03050b}
 .hero3 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero3::after{content:'';position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(7,11,22,.35),transparent 26%,rgba(7,11,22,.5) 74%,#070b16 99%)}
-.carousel{position:absolute;inset:0;display:flex;gap:10px;overflow-x:auto;padding:22px 16px 12px;
+.carousel{position:absolute;inset:0;display:flex;gap:0;overflow-x:auto;padding:22px 0 12px;
   scroll-snap-type:x mandatory;scrollbar-width:none;z-index:2}
 .carousel::-webkit-scrollbar{display:none}
-.slide{flex:0 0 250px;scroll-snap-align:center;border-radius:18px;overflow:hidden;position:relative;
+.slide{flex:0 0 calc(100% - 32px);margin:0 16px;scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;
   background:var(--glass);border:1px solid rgba(47,240,214,.28);box-shadow:0 12px 28px rgba(0,0,0,.6);
   display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
 .slide::before{content:'';position:absolute;inset:0;opacity:.9;
@@ -87,7 +87,7 @@ body{background:#03050b}
 .head3 .more{font-size:11px;font-weight:800;color:var(--teal);opacity:.9}
 .rail3{display:flex;gap:11px;overflow-x:auto;padding:2px 14px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail3::-webkit-scrollbar{display:none}
-.tile3{flex:0 0 116px;scroll-snap-align:start;position:relative;aspect-ratio:3/4;
+.tile3{flex:0 0 calc((100% - 22px)/3);scroll-snap-align:start;position:relative;aspect-ratio:3/4;
   background-image:url('art/frame.webp');background-size:100% 100%;background-repeat:no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13% 9%}
 .tile3:active{transform:scale(.96)}
