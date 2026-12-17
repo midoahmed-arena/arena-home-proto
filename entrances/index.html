@@ -39,7 +39,7 @@ body{background:#07040f;font-family:Cairo,system-ui,sans-serif;color:#fff}
   color:#3a1c00;background:linear-gradient(180deg,#ffe9ab,#e2a83c)}
 
 /* ---------- header banner ---------- */
-.hd{position:relative;margin:2px 14px 14px;padding:16px 16px 15px;border-radius:18px;overflow:hidden;
+.hd{position:relative;margin:0;padding:17px 16px 16px;border-radius:15px;overflow:hidden;
   background:
     radial-gradient(120% 90% at 85% 0%,rgba(255,200,110,.22),transparent 60%),
     linear-gradient(180deg,rgba(58,18,99,.95),rgba(24,8,44,.98));
@@ -102,11 +102,20 @@ body{background:#07040f;font-family:Cairo,system-ui,sans-serif;color:#fff}
 
 /* ---------- rows ---------- */
 .rows{margin:0 14px;display:flex;flex-direction:column;gap:12px}
-.row-card{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:16px;position:relative;
-  background:linear-gradient(180deg,rgba(52,20,88,.92),rgba(24,8,44,.96));
-  border:1px solid rgba(255,215,122,.34);
-  box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,235,180,.18)}
-.row-card .th{position:relative;width:78px;height:78px;flex:0 0 78px;border-radius:13px;padding:2px;
+.row-card{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;position:relative;
+  background:
+    radial-gradient(90% 120% at 88% 0%,rgba(255,200,110,.14),transparent 58%),
+    linear-gradient(180deg,rgba(60,24,100,.95),rgba(22,7,42,.98));
+  border:1px solid rgba(255,215,122,.46);
+  box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 1px rgba(60,30,10,.55),inset 0 1px 0 rgba(255,235,180,.3),inset 0 -22px 34px rgba(0,0,0,.45)}
+.row-card::before{content:'';position:absolute;inset:4px;border-radius:12px;pointer-events:none;
+  border:1px solid rgba(255,215,122,.16);box-shadow:inset 0 0 20px rgba(255,190,90,.07)}
+.row-card::after{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:radial-gradient(circle at 2px 2px,rgba(255,246,218,.9) 0 1.4px,transparent 1.8px),
+             radial-gradient(circle at calc(100% - 2px) 2px,rgba(255,246,218,.9) 0 1.4px,transparent 1.8px),
+             radial-gradient(circle at 2px calc(100% - 2px),rgba(255,246,218,.9) 0 1.4px,transparent 1.8px),
+             radial-gradient(circle at calc(100% - 2px) calc(100% - 2px),rgba(255,246,218,.9) 0 1.4px,transparent 1.8px)}
+.row-card .th{position:relative;width:86px;height:86px;flex:0 0 86px;border-radius:13px;padding:2px;
   background:linear-gradient(160deg,#fff6da,#e8b455 30%,#8a5c14 60%,#ffe9ab 100%);
   box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .row-card .th .im{width:100%;height:100%;border-radius:11px;overflow:hidden;position:relative}
@@ -167,10 +176,10 @@ body{background:#07040f;font-family:Cairo,system-ui,sans-serif;color:#fff}
       <div class="chip">104,688 <span class="plus">+</span></div>
     </div>
 
-    <div class="hd"><span class="spark"></span>
+    <div class="frame" style="margin:2px 14px 14px"><div class="in hd"><span class="spark"></span>
       <h1>دخلات قصر الليل</h1>
       <p>كل دخلة بتظهر لكل اللاعبين في الساحة لحظة ما تدخل. اختار اللي على مزاجك وشوفها شغالة قبل ما تدفع.</p>
-    </div>
+    </div></div>
 
     <div class="sec-h"><span class="b"></span><h2>الدخلة المميزة</h2><span class="l"></span><span class="m">الأكثر طلبًا</span></div>
 
