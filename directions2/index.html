@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>اديني عقلك — خمس استايلات جديدة</title>
+<style>
+body{margin:0;background:#0b0b10;color:#eee;font-family:'Cairo',system-ui,sans-serif;padding:24px}
+h1{font-size:20px;font-weight:900;margin:0 0 4px}
+p{font-size:13px;color:#9a9aa8;margin:0 0 20px}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.card{width:236px}
+.frame{width:236px;height:512px;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 6px #17171f;background:#000}
+iframe{width:393px;height:852px;border:0;transform:scale(.6);transform-origin:top left}
+a{display:block;text-align:center;margin-top:10px;color:#e8c67a;font-size:13px;font-weight:700;text-decoration:none}
+</style></head><body>
+<h1>خمس استايلات جديدة للعبة — كل واحد صفحة كاملة بالألعاب الستة</h1>
+<p>كل ستايل صفحة لوحده بمقاس الموبايل. دوس على الاسم تفتح الصفحة الكاملة.</p>
+<div class="row" id="row"></div>
+<script>
+var names=['١ · كروت الكنز','٢ · خريطة الكنز','٣ · نيون','٤ · المتحف','٥ · الأركيد'];
+for(var i=1;i<=5;i++){
+  var d=document.createElement('div'); d.className='card';
+  d.innerHTML='<div class="frame"><iframe loading="lazy" src="s.html?s='+i+'"></iframe></div>'+
+              '<a href="s.html?s='+i+'">'+names[i-1]+'</a>';
+  document.getElementById('row').appendChild(d);
+}
+</script></body></html>
