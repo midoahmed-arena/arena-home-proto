@@ -13,19 +13,19 @@
 :root{
   --gold:#ffd77a; --gold-d:#b7822b; --gold-l:#fff3cf;
   --violet:#3a1263; --violet-d:#1b0733;
-  --plate:linear-gradient(180deg,rgba(24,34,54,.92),rgba(8,14,26,.96));
+  --plate:linear-gradient(180deg,rgba(58,40,18,.90),rgba(20,13,5,.96));
 }
 body{background:#04060c}
-.app{background:#05080f;box-shadow:inset 0 0 120px rgba(0,0,0,.8)}
+.app{background:#070502;box-shadow:inset 0 0 120px rgba(0,0,0,.8)}
 .scroller{height:100%}
 
 /* ================= HERO ================= */
-.hero{position:relative;height:556px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform:scale(1)}
+.hero{position:relative;height:456px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transform:scale(1)}
 .hero::after{content:'';position:absolute;inset:0;
   background:
     radial-gradient(110% 45% at 20% 18%,rgba(255,190,90,.10),transparent 62%),
-    linear-gradient(180deg,rgba(4,7,14,.40) 0%,rgba(4,7,14,0) 14%,rgba(4,7,14,0) 58%,rgba(4,7,14,.40) 78%,rgba(4,7,14,.85) 91%,#05080f 100%)}
+    linear-gradient(180deg,rgba(4,7,14,.40) 0%,rgba(4,7,14,0) 14%,rgba(4,7,14,0) 58%,rgba(4,7,14,.40) 78%,rgba(4,7,14,.85) 91%,#070502 100%)}
 .topbar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;
   padding:calc(10px + env(safe-area-inset-top)) 14px 0;gap:10px}
 .who{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border-radius:99px;
@@ -53,26 +53,48 @@ body{background:#04060c}
 .hero-note span{display:inline-block;padding:5px 14px;border-radius:99px;font-size:11.5px;font-weight:800;
   color:#ffe6b6;background:rgba(18,6,32,.55);border:1px solid rgba(255,215,122,.28);backdrop-filter:blur(4px)}
 
+/* ================= BALCONY RAIL + HANGING LIGHT ================= */
+.balcony{position:relative;height:0;z-index:7}
+.balcony .rail{position:absolute;left:0;right:0;top:-16px;height:32px;
+  background:url('art/rail.png') center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.95;
+  filter:drop-shadow(0 6px 14px rgba(255,170,60,.28))}
+.hang{position:absolute;top:-2px;width:132px;pointer-events:none}
+.hang.l{left:-46px} .hang.r{right:-46px}
+.hang .ch{position:absolute;left:50%;top:-16px;width:1.5px;height:26px;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(255,205,120,.0),rgba(255,205,120,.85));box-shadow:0 0 6px rgba(255,180,70,.7)}
+.hang img{position:relative;display:block;width:100%;height:auto;
+  filter:drop-shadow(0 0 26px rgba(255,160,50,.45)) drop-shadow(0 14px 24px rgba(0,0,0,.7))}
+.hang .gl{position:absolute;left:50%;top:6%;width:150%;aspect-ratio:1;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(255,170,60,.30),rgba(255,140,40,.10) 45%,transparent 68%);filter:blur(6px)}
+
 /* ================= CTA ================= */
-.sect{padding:0 16px 108px;position:relative;z-index:3;margin-top:0;padding-top:12px}
+.sect{padding:0 16px 108px;position:relative;z-index:3;margin-top:0;padding-top:10px;
+  background:
+    radial-gradient(46% 240px at 1% 0,rgba(255,168,58,.30),transparent 72%),
+    radial-gradient(46% 240px at 99% 0,rgba(255,168,58,.30),transparent 72%),
+    radial-gradient(80% 330px at 50% 20px,rgba(4,3,2,.93) 0%,rgba(4,3,2,.86) 42%,rgba(4,3,2,.45) 66%,transparent 82%),
+    linear-gradient(180deg,rgba(7,5,3,.46) 0%,rgba(7,5,3,.82) 26%,rgba(7,5,3,.93) 55%,rgba(7,5,3,.96) 100%),
+    url('art/wood.png') 50% 0/100% 940px no-repeat,
+    #070502}
 .cta{margin-top:0}
-.brandline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 0 14px}
+.brandline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0 10px}
 .brandline .lg{position:relative;width:112px;height:112px;isolation:isolate}
-.brandline .lg::before{content:'';position:absolute;inset:-16px;z-index:0;background:url('art/logo-cut.png') center/contain no-repeat;
-  filter:blur(26px) saturate(1.2);opacity:.5}
+.brandline .lg::before{content:'';position:absolute;inset:-30px -34px;z-index:0;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(3,2,1,.96) 0%,rgba(3,2,1,.90) 42%,rgba(3,2,1,.55) 66%,rgba(3,2,1,0) 82%);
+  filter:blur(6px)}
 .brandline .lg img{position:relative;z-index:1;width:112px;height:112px;object-fit:contain;display:block}
-.brandline .tag{font-size:10.5px;font-weight:800;letter-spacing:2px;color:#ffdf9e;opacity:.82;line-height:1;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.9)}
-.btn-art{position:relative;width:100%;height:96px;background-image:url('art/btn.webp');
+.brandline .tag{font-size:10.5px;font-weight:800;letter-spacing:2px;color:#ffdf9e;opacity:.92;line-height:1;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.btn-art{position:relative;width:100%;height:144px;background-image:url('art/cta.png');
   background-size:100% 100%;background-repeat:no-repeat;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;padding-bottom:12px;transition:transform .12s}
+  align-items:center;justify-content:center;gap:4px;padding-bottom:24px;transition:transform .12s;
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,.75))}
 .btn-art:active{transform:scale(.975)}
-.btn-art .t{font-size:20px;line-height:1;font-weight:900;color:#fff3cf;letter-spacing:.3px;
-  text-shadow:0 2px 0 #6b4408,0 0 18px rgba(255,196,90,.7)}
-.btn-art .s{font-size:9.5px;line-height:1;font-weight:700;color:#e8c98f;opacity:.9}
-.btn-art::after{content:'';position:absolute;inset:22% 16%;border-radius:99px;pointer-events:none;
-  box-shadow:0 0 26px rgba(255,196,90,.35)}
-.pair{display:flex;gap:10px;margin-top:10px}
-.pill{flex:1;height:50px;border-radius:16px;font-size:13.5px;font-weight:800;color:#ffe9c2;
+.btn-art .t{font-size:21px;line-height:1;font-weight:900;color:#241300;letter-spacing:.4px;
+  text-shadow:0 1px 0 rgba(255,242,205,.65)}
+.btn-art .s{font-size:10px;line-height:1;font-weight:800;color:#241300;opacity:1;text-shadow:0 1px 0 rgba(255,240,200,.42)}
+
+.pair{display:flex;gap:10px;margin-top:9px}
+.pill{flex:1;height:46px;border-radius:16px;font-size:13.5px;font-weight:800;color:#ffe3ab;
   background:var(--plate);border:1px solid rgba(255,215,122,.34);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.4);display:grid;place-items:center}
 .pill:active{transform:translateY(1px)}
@@ -118,6 +140,44 @@ body{background:#04060c}
   box-shadow:0 3px 8px rgba(0,0,0,.5)}
 .card .ribbon.hot{background:linear-gradient(180deg,#ff9f7a,#e0503a);color:#fff}
 
+/* ================= ARCH (الفوازير) ================= */
+.archp{position:relative;display:block;width:100%;background:none;border:0;padding:0;margin-top:6px}
+.archp img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 36px rgba(0,0,0,.75))}
+.archp .in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;padding:0 21% 4%}
+.archp .viel{position:absolute;inset:27% 16% 25%;pointer-events:none;opacity:1;z-index:1;
+  background:radial-gradient(ellipse at 50% 50%,rgba(4,3,2,.90) 0%,rgba(4,3,2,.82) 34%,rgba(4,3,2,.48) 58%,rgba(4,3,2,0) 78%)}
+.archp .in b{font-size:26px;font-weight:900;color:#ffe6b0;line-height:1;text-shadow:0 2px 10px #000,0 0 26px rgba(255,170,60,.55)}
+.archp .in em{font-style:normal;font-size:11.5px;font-weight:700;color:#ffdca0;opacity:.95;text-align:center;line-height:1.5}
+.archp .in i{font-style:normal;font-size:13px;font-weight:900;color:#2a1600;margin-top:7px;padding:9px 26px;border-radius:99px;
+  background:linear-gradient(180deg,#ffdf9b,#d19a33);border:1px solid rgba(255,238,190,.6);
+  box-shadow:inset 0 1px 0 rgba(255,250,225,.85),0 4px 0 #6d4409,0 10px 22px rgba(0,0,0,.7)}
+
+/* ================= LANTERN GAMES ================= */
+.lanes{position:relative;margin-top:8px;padding-top:26px}
+.lanes .lrail{position:absolute;left:-16px;right:-16px;top:0;height:26px;
+  background:url('art/rail.png') center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.9}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.lant{position:relative;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;
+  transition:transform .14s}
+.lant:active{transform:scale(.96)}
+.lant .ch{width:1.5px;height:22px;margin-bottom:-2px;
+  background:linear-gradient(180deg,rgba(255,205,120,0),rgba(255,205,120,.8));box-shadow:0 0 6px rgba(255,180,70,.6)}
+.lant .body{position:relative;width:100%;display:block}
+.lant .body img{display:block;width:100%;height:auto;
+  filter:drop-shadow(0 0 20px rgba(255,155,45,.34)) drop-shadow(0 12px 20px rgba(0,0,0,.65))}
+.lant .body .gl{position:absolute;left:50%;top:10%;width:130%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,165,55,.26),rgba(255,140,40,.08) 46%,transparent 70%)}
+.lant .nm{position:relative;z-index:2;display:block;width:88%;margin:-10px auto 0;padding:5px 4px 6px;border-radius:7px;
+  font-size:12px;font-weight:900;color:#2a1704;text-align:center;line-height:1;letter-spacing:.2px;
+  background:linear-gradient(180deg,#f3d698 0%,#c2913a 55%,#8a5c1c 100%);
+  border:1px solid rgba(255,232,175,.55);
+  box-shadow:inset 0 1px 0 rgba(255,247,220,.8),inset 0 -1px 0 rgba(58,34,4,.55),0 5px 12px rgba(0,0,0,.65)}
+.lant .mt{margin-top:5px;font-size:9.5px;font-weight:800;color:#e0b56f;opacity:.85;letter-spacing:.3px}
+.lant .ribbon{display:none;position:absolute;top:16%;left:6%;z-index:3;font-size:8.5px;font-weight:900;color:#3a1c00;
+  padding:2px 7px;border-radius:99px;background:linear-gradient(180deg,#ffe9ab,#e2a83c);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.lant .ribbon.hot{background:linear-gradient(180deg,#ff9f7a,#e0503a);color:#fff}
+
 /* ================= ARENA BANNER ================= */
 .arena{position:relative;width:100%;margin:22px 0 26px;height:124px;border-radius:20px;overflow:hidden;
   border:1px solid rgba(255,215,122,.4);box-shadow:0 14px 30px rgba(0,0,0,.55)}
@@ -130,10 +190,12 @@ body{background:#04060c}
   background:linear-gradient(180deg,#ffe9ab,#e2a83c);box-shadow:0 6px 0 #8a5c14,0 10px 20px rgba(0,0,0,.5)}
 
 /* ================= TABBAR ================= */
-.tabbar{background-image:url('art/nav.webp');height:96px;padding:0 6px 4px;
+.tabbar{background-image:url('art/nav.webp');filter:sepia(.5) saturate(1.15) brightness(1.02);height:96px;padding:0 6px 4px;
   background-size:100% 100%}
-.tabbar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;z-index:-1;
-  background:linear-gradient(180deg,transparent,#05080f 62%)}
+.tabbar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:52px;z-index:-1;
+  background:linear-gradient(180deg,transparent,#070502 62%)}
+.tabbar::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,178,70,.14),rgba(120,70,20,.10) 45%,rgba(0,0,0,.25))}
 .tabbar .tb{padding-bottom:2px;justify-content:flex-end}
 .tabbar .tb img{width:27px;height:27px;margin-bottom:2px}
 .tabbar .tb span{font-size:10px}
@@ -183,13 +245,18 @@ body{background:#04060c}
         </div>
       </div>
     </header>
+    <div class="balcony">
+      <div class="rail"></div>
+      <div class="hang l"><i class="ch"></i><b class="gl"></b><img src="art/lantern.png" alt=""></div>
+      <div class="hang r"><i class="ch"></i><b class="gl"></b><img src="art/lantern.png" alt=""></div>
+    </div>
 
     <main class="sect">
       <div class="brandline"><span class="lg"><img src="art/logo-cut.png" alt="اديني عقلك"></span><span class="tag">ألعاب ذكاء… ومزاج… وأصحاب</span></div>
       <div class="cta">
         <button class="btn-art" data-act="quick">
           <span class="t">العب الآن</span>
-          <span class="s">خصم عشوائي في ١٠ ثواني</span>
+          <span class="s">خصم عشوائي في 10 ثواني</span>
         </button>
         <div class="pair">
           <button class="pill" data-act="create">إنشاء غرفة</button>
@@ -198,9 +265,10 @@ body{background:#04060c}
       </div>
 
       <div class="sect-h"><h2>الفوازير</h2><span class="line"></span><span class="more">كل يوم جديد</span></div>
-      <button class="feat-main" data-game="الفوازير" data-icon="../assets/ic-quiz.webp" data-meta="٧ أسئلة سريعة — كل يوم أسئلة جديدة">
-        <img src="art/banner.webp" alt="">
-        <div class="ov"><b>الفوازير</b><span>٧ أسئلة… وشوف دماغك فين</span><i>ابدأ</i></div>
+      <button class="archp" data-game="الفوازير" data-icon="../assets/ic-quiz.webp" data-meta="٧ أسئلة سريعة — كل يوم أسئلة جديدة">
+        <img src="art/arch.png" alt="">
+        <span class="viel"></span>
+        <span class="in"><b>الفوازير</b><em>٧ أسئلة… وشوف دماغك فين</em><i>ابدأ</i></span>
       </button>
       <div class="feat-pair">
         <button class="feat-mini" data-game="تحليل شخصيتك" data-icon="../assets/ic-party.webp" data-meta="جاوب ١٢ سؤال واعرف شخصيتك">
@@ -212,33 +280,42 @@ body{background:#04060c}
       </div>
 
       <div class="sect-h"><h2>ألعابنا</h2><span class="line"></span><span class="more">٦ ألعاب</span></div>
-      <div class="games">
-        <button class="card" data-game="فك السهام" data-icon="../assets/ic-arrows.webp" data-meta="ألغاز سريعة — ٢٬٤٠٠ لاعب">
-          <span class="ribbon">جديد</span>
-          <img class="ic" src="../assets/ic-arrows.webp" alt="">
-          <span class="nm">فك السهام</span><span class="mt">ألغاز سريعة</span>
-        </button>
-        <button class="card" data-game="مزاد الكورة" data-icon="../assets/ic-auction.webp" data-meta="مزاد لاعبين مباشر — غرفة كل ٣ دقايق">
-          <span class="ribbon hot">مباشر</span>
-          <img class="ic" src="../assets/ic-auction.webp" alt="">
-          <span class="nm">مزاد الكورة</span><span class="mt">مزاد مباشر</span>
-        </button>
-        <button class="card" data-game="دماغك فين" data-icon="../assets/ic-party.webp" data-meta="أسئلة معلومات عامة مع أصحابك">
-          <img class="ic" src="../assets/ic-party.webp" alt="">
-          <span class="nm">دماغك فين</span><span class="mt">معلومات عامة</span>
-        </button>
-        <button class="card" data-game="يا تصيب يا تخيب" data-icon="../assets/ic-wheel.webp" data-meta="عجلة الحظ — كوينز أو ولا حاجة">
-          <img class="ic" src="../assets/ic-wheel.webp" alt="">
-          <span class="nm">يا تصيب يا تخيب</span><span class="mt">حظ</span>
-        </button>
-        <button class="card" data-game="كنوز العجوز" data-icon="../assets/ic-chest.webp" data-meta="٣ صناديق كل يوم">
-          <img class="ic" src="../assets/ic-chest.webp" alt="">
-          <span class="nm">كنوز العجوز</span><span class="mt">حظ</span>
-        </button>
-        <button class="card" data-game="سخن عقلك" data-icon="../assets/ic-quiz.webp" data-meta="دقيقة واحدة… أعلى سكور">
-          <img class="ic" src="../assets/ic-quiz.webp" alt="">
-          <span class="nm">سخن عقلك</span><span class="mt">تحدي سريع</span>
-        </button>
+      <div class="lanes">
+        <div class="lrail"></div>
+        <div class="lgrid">
+          <button class="lant" data-game="فك السهام" data-icon="../assets/ic-arrows.webp" data-meta="ألغاز سريعة — ٢٬٤٠٠ لاعب">
+            <span class="ribbon">جديد</span>
+            <i class="ch"></i>
+            <span class="body"><b class="gl"></b><img src="art/lantern.png" alt=""><span class="nm">فك السهام</span></span>
+            <span class="mt">ألغاز سريعة</span>
+          </button>
+          <button class="lant" data-game="مزاد الكورة" data-icon="../assets/ic-auction.webp" data-meta="مزاد لاعبين مباشر — غرفة كل ٣ دقايق">
+            <span class="ribbon hot">مباشر</span>
+            <i class="ch"></i>
+            <span class="body"><b class="gl"></b><img src="art/lantern.png" alt=""><span class="nm">مزاد الكورة</span></span>
+            <span class="mt">مزاد مباشر</span>
+          </button>
+          <button class="lant" data-game="دماغك فين" data-icon="../assets/ic-party.webp" data-meta="أسئلة معلومات عامة مع أصحابك">
+            <i class="ch"></i>
+            <span class="body"><b class="gl"></b><img src="art/lantern.png" alt=""><span class="nm">دماغك فين</span></span>
+            <span class="mt">معلومات عامة</span>
+          </button>
+          <button class="lant" data-game="يا تصيب يا تخيب" data-icon="../assets/ic-wheel.webp" data-meta="عجلة الحظ — كوينز أو ولا حاجة">
+            <i class="ch"></i>
+            <span class="body"><b class="gl"></b><img src="art/lantern.png" alt=""><span class="nm">يا تصيب يا تخيب</span></span>
+            <span class="mt">حظ</span>
+          </button>
+          <button class="lant" data-game="كنوز العجوز" data-icon="../assets/ic-chest.webp" data-meta="٣ صناديق كل يوم">
+            <i class="ch"></i>
+            <span class="body"><b class="gl"></b><img src="art/lantern.png" alt=""><span class="nm">كنوز العجوز</span></span>
+            <span class="mt">حظ</span>
+          </button>
+          <button class="lant" data-game="سخن عقلك" data-icon="../assets/ic-quiz.webp" data-meta="دقيقة واحدة… أعلى سكور">
+            <i class="ch"></i>
+            <span class="body"><b class="gl"></b><img src="art/lantern.png" alt=""><span class="nm">سخن عقلك</span></span>
+            <span class="mt">تحدي سريع</span>
+          </button>
+        </div>
       </div>
 
       <button class="arena" data-act="arena">
