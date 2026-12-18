@@ -48,7 +48,8 @@ function noise1(x){return Math.sin(x)*0.5+Math.sin(x*2.31+1.7)*0.3+Math.sin(x*4.
 
 /* ============ DARK ============ */
 const fogP=[...Array(14)].map(()=>({x:R(),y:R(),r:0.12+R()*0.22,sp:0.6+R()*1.0,ph:R()*6.28,a:0.5+R()*0.5}));
-const bats=[...Array(12)].map(()=>({x:R(),y:0.16+R()*0.58,z:0.45+R()*1.0,sp:(0.10+R()*0.16)*(R()<0.5?1:-1),ph:R()*6.28,amp:0.02+R()*0.07,flap:R()*6.28,fsp:0.75+R()*0.6,front:R()<0.55}));
+const bats=[...Array(12)].map(()=>({x:R(),y:0.16+R()*0.58,z:0.45+R()*1.0,sp:(0.10+R()*0.16)*(R()<0.5?1:-1),vx:(0.00005+R()*0.00009)*(R()<0.5?1:-1),ph:R()*6.28,amp:0.02+R()*0.07,flap:R()*6.28,fsp:0.75+R()*0.6,front:R()<0.55}));
+const batsOut=[...Array(7)].map((_,i)=>({tg:1050+i*230+R()*140,dir:(i%2?1:-1),spread:0.22+R()*0.56,dur:2100+R()*500,z:0.7+R()*0.7,ph:R()*6.28}));
 const coal=[...Array(46)].map(()=>({x:R(),y:0.72+R()*0.3,s:1.2+R()*2.6,sp:0.35+R()*1.0,ph:R()*6.28,sw:8+R()*26}));
 const GATE={x0:0.232,y0:0.222,x1:0.775,y1:0.700};
 
@@ -70,7 +71,9 @@ function darkFog(t,front){
 }
 function drawBat(b,t){
   if(!ART.bat)return;
-  const px=b.x*W+Math.sin(t/900*b.sp*6+b.ph)*b.amp*W;
+  const ux=(((b.x+t*b.vx)%1)+1)%1;
+  const span=W*1.26;
+  const px=-W*0.13+ux*span+Math.sin(t/900*b.sp*6+b.ph)*b.amp*W*0.55;
   const py=b.y*H+Math.cos(t/1150*6+b.ph)*b.amp*H*0.75;
   const sc=0.115*b.z;
   const w=ART.bat.width*sc,h=ART.bat.height*sc;
@@ -79,7 +82,29 @@ function drawBat(b,t){
   if(b.sp<0)g.scale(-1,1);
   g.rotate(Math.sin(t/700+b.ph)*0.12);
   g.scale(1,flap);
-  g.globalAlpha=(b.front?0.96:0.5)*clamp(b.z*0.9,0.3,1);
+  const edge=clamp(Math.min(ux,1-ux)/0.10,0,1);
+  g.globalAlpha=(b.front?0.96:0.5)*clamp(b.z*0.9,0.3,1)*edge;
+  g.drawImage(ART.bat,-w/2,-h/2,w,h);
+  g.restore();
+}
+function drawBatOut(b,t){
+  if(!ART.bat)return;
+  const k=seg(t,b.tg,b.tg+b.dur);
+  if(k<=0||k>=1)return;
+  const e=easeOut(k);
+  const [gx,gy]=bp(0.505,0.455);
+  const tx=gx+b.dir*W*0.95;
+  const ty=gy+(b.spread-0.5)*H*1.05;
+  const x=lerp(gx,tx,e)+Math.sin(k*7+b.ph)*W*0.05*e;
+  const y=lerp(gy,ty,e)+Math.cos(k*5.4+b.ph)*H*0.05*e;
+  const sc=0.075*b.z*(0.55+0.95*e);
+  const w=ART.bat.width*sc,h=ART.bat.height*sc;
+  const flap=0.45+0.55*Math.abs(Math.sin(t/95*b.z+b.ph));
+  g.save();g.translate(x,y);
+  if(b.dir<0)g.scale(-1,1);
+  g.rotate(Math.sin(t/620+b.ph)*0.14+ (b.dir<0?-0.12:0.12));
+  g.scale(1,flap);
+  g.globalAlpha=clamp(k*6,0,1)*clamp((1-k)*4,0,1)*0.97;
   g.drawImage(ART.bat,-w/2,-h/2,w,h);
   g.restore();
 }
@@ -135,7 +160,7 @@ function coalPass(t){
   coal.forEach(e=>{
     const life=((t*e.sp/1400+e.ph)%1);
     const y=e.y*H-life*H*0.55, x=e.x*W+Math.sin(life*6.28+e.ph)*e.sw;
-    const a=(1-life)*0.8;
+    const a=Math.min(1,life*7)*(1-life)*0.8;
     g.fillStyle=radial(x,y,0,e.s*8,[[0,'rgba(255,170,70,'+a+')'],[1,'rgba(255,90,20,0)']]);
     g.beginPath();g.arc(x,y,e.s*8,0,6.283);g.fill();
   });
@@ -146,10 +171,12 @@ function sceneDark(t){
   drawBgImage();
   darkFog(t,false);
   bats.forEach(b=>{if(!b.front)drawBat(b,t)});
+  batsOut.forEach(b=>{if(b.spread<0.5)drawBatOut(b,t)});
   demonEyes(t);
   drawGate(t);
   darkFog(t,true);
   bats.forEach(b=>{if(b.front)drawBat(b,t)});
+  batsOut.forEach(b=>{if(b.spread>=0.5)drawBatOut(b,t)});
   coalPass(t);
   g.globalCompositeOperation='lighter';
   const fl=radial(W/2,H*0.95,0,W*0.85,[[0,'rgba(120,60,220,0.20)'],[1,'rgba(120,60,220,0)']]);
@@ -228,8 +255,17 @@ function sceneBolt(t){
   const [ix,iy]=bp(IMPACT.nx,IMPACT.ny);
   let flash=0;
   STRIKES.forEach((st,i)=>{
+    if(t<st){
+      const pre=seg(t,st-340,st);
+      if(pre>0.01){
+        g.globalCompositeOperation='lighter';
+        g.fillStyle=radial(W*0.5+(i-1)*20,-30,0,W*0.46,[[0,'rgba(150,235,255,'+(0.20*pre*pre)+')'],[1,'rgba(80,180,255,0)']]);
+        g.fillRect(0,0,W,H);
+        g.globalCompositeOperation='source-over';
+      }
+      return;
+    }
     const k=seg(t,st,st+170);
-    if(t<st)return;
     const env=t<st+170?Math.sin(k*Math.PI):Math.max(0,0.5-k*0.5);
     const life=seg(t,st,st+560);
     const a=t<st+170?1:(1-life*0.9);
@@ -274,11 +310,12 @@ function sceneBolt(t){
     g.globalCompositeOperation='source-over';
     shards.filter(s=>s.st===st).forEach(s=>{
       const tt=(t-st-s.delay)/1000;
-      if(tt<=0||tt>2.4)return;
-      const x=ix+s.dx*tt*W*0.16, y=iy+s.dy*tt*H*0.20+0.5*H*1.9*tt*tt;
-      if(y>H+40)return;
+      if(tt<=0)return;
+      const x=ix+s.dx*tt*W*0.30, y=iy+s.dy*tt*H*0.34+0.5*H*2.4*tt*tt;
+      if(y>H+40||tt>1.6)return;
       const sz=s.size*(BG.w/720);
-      g.save();g.translate(x,y);g.rotate(s.rot+s.vr*tt);
+      g.save();g.globalAlpha=clamp((1.5-tt)/0.5,0,1);
+      g.translate(x,y);g.rotate(s.rot+s.vr*tt);
       g.beginPath();
       s.pts.forEach((p,j)=>j?g.lineTo(p[0]*sz,p[1]*sz):g.moveTo(p[0]*sz,p[1]*sz));
       g.closePath();
@@ -403,7 +440,7 @@ function devilSparks(t){
   dsparks.forEach(e=>{
     const life=((t*e.sp/1600+e.ph)%1);
     const y=H*(0.95-life*0.85), x=e.x*W+Math.sin(life*6.28+e.ph)*e.sw;
-    const a=(1-life)*0.85;
+    const a=Math.min(1,life*6)*(1-life)*0.85;
     g.fillStyle=radial(x,y,0,e.s*8,[[0,'rgba(255,190,90,'+a+')'],[1,'rgba(255,70,10,0)']]);
     g.beginPath();g.arc(x,y,e.s*8,0,6.283);g.fill();
   });
@@ -426,8 +463,8 @@ function sceneDevil(t){
 const conf=[...Array(80)].map(()=>({x:R(),y:R(),s:4+R()*8,sp:0.16+R()*0.30,ph:R()*6.28,sw:14+R()*40,rot:R()*6.28,vr:(R()-.5)*4,c:R()<0.6?'255,214,120':'255,246,220'}));
 const bokeh=[...Array(7)].map(()=>({x:R(),y:R(),s:10+R()*16,sp:0.10+R()*0.16,ph:R()*6.28,sw:20+R()*50}));
 const kc=document.createElement('canvas'),kctx=kc.getContext('2d');
-const CAR={t0:280,t1:2600,x0:0.30,y0:0.44,s0:0.30,x1:0.235,y1:0.615,s1:0.88};
-const KW={t0:820,t1:4620,x0:0.345,y0:0.500,s0:0.38,x1:0.585,y1:0.800,s1:1.0};
+const CAR={t0:2100,t1:5000,x0:0.315,y0:0.437,s0:0.28,x1:0.195,y1:0.635,s1:0.86};
+const KW={t0:0,t1:4200,x0:0.335,y0:0.492,s0:0.30,x1:0.630,y1:0.815,s1:1.0};
 function carPos(t){
   const k=seg(t,CAR.t0,CAR.t1),e=easeOut(k);
   return {x:lerp(CAR.x0*W,CAR.x1*W,e),y:lerp(CAR.y0*H,CAR.y1*H,e),s:lerp(CAR.s0,CAR.s1,e),k:k,e:e};
@@ -497,7 +534,7 @@ function drawKingWalk(t){
   const poses=[ART.w1,ART.w2,ART.w3,ART.w4];
   const bob=walking?Math.sin((t-KW.t0)/95*Math.PI)*3.2*sc:Math.sin(t/520)*1.6;
   const sway=walking?Math.sin((t-KW.t0)/190)*4*sc:0;
-  const fadeIn=clamp(seg(t,KW.t0,KW.t0+420),0,1);
+  const fadeIn=1;
   const draw=(img,alpha)=>{
     if(!img||alpha<=0.01)return;
     const kh=H*0.40*sc, kw=kh*0.75;
@@ -544,8 +581,8 @@ function sceneKing(t){
   g.fillStyle=radial(dxp,dyp,0,W*0.55,[[0,'rgba(255,232,175,'+(0.10+0.05*Math.sin(t/700))+')'],[1,'rgba(255,200,110,0)']]);
   g.fillRect(0,0,W,H);
   g.globalCompositeOperation='source-over';
-  drawKingWalk(t);
   drawCarriage(t);
+  drawKingWalk(t);
   g.restore();
   // confetti
   conf.forEach(cf=>{
@@ -596,8 +633,6 @@ function renderAt(t){
   else sceneKing(t);
   g.restore();
   grain(t);
-  const a=Math.max(1-seg(t,0,190),seg(t,DUR-200,DUR));
-  if(a>0){g.fillStyle='rgba(0,0,0,'+a+')';g.fillRect(0,0,W,H)}
 }
 window.renderAt=renderAt;
 window.DUR=DUR;
