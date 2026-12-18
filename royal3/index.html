@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   background-size:470px 835px;background-position:50% -60px}
 /* ستارة غامقة تحت المحتوى عشان الكلام يبان على الرخام */
 .wall::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 30%,rgba(12,5,22,.16) 44%,rgba(10,4,18,.40) 56%,rgba(8,3,14,.66) 70%,rgba(6,2,12,.86) 100%)}
+  background:linear-gradient(180deg,transparent 46%,rgba(12,5,22,.06) 58%,rgba(10,4,18,.14) 72%,rgba(8,3,14,.24) 86%,rgba(6,2,12,.34) 100%)}
 .wall::before{content:'';position:absolute;inset:0;
   background:radial-gradient(122% 64% at 50% 26%,transparent 42%,rgba(12,5,22,.34) 78%,rgba(8,3,16,.6) 100%)}
 .bloom{position:absolute;left:50%;top:214px;width:520px;height:520px;margin-left:-260px;margin-top:-260px;
@@ -70,11 +70,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .cta .pt{display:flex;flex-direction:column;gap:1px;text-align:right;flex:1;line-height:1.02;transform:translateY(-2px)}
 .cta .pt b{font-size:19px;font-weight:900;color:#1d0e01;
   text-shadow:0 1px 0 rgba(255,244,208,.75),0 -1px 0 rgba(90,54,10,.45)}
-.ctasub{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:10.5px;font-weight:800;
-  color:#f6dba8;opacity:.9;letter-spacing:.2px;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 12px rgba(255,180,90,.25)}
+.ctasub{position:absolute;left:50%;top:493px;width:186px;height:21px;margin-left:-93px;
+  display:grid;place-items:center;border-radius:99px;font-size:10.5px;font-weight:900;letter-spacing:.2px;
+  color:#ffd78c;
+  background:linear-gradient(180deg,rgba(44,22,8,.92),rgba(18,8,4,.95));
+  border:1px solid rgba(240,198,124,.62);
+  box-shadow:inset 0 1px 0 rgba(255,236,196,.35),inset 0 -3px 6px rgba(0,0,0,.6),
+    0 1px 0 rgba(255,226,170,.28),0 6px 12px -6px rgba(0,0,0,.9);
+  text-shadow:0 1px 3px rgba(0,0,0,.9)}
 
 /* ================= ٥. لوحات الغرفة ================= */
-.subs{position:absolute;left:14px;right:14px;top:518px;height:38px;display:flex;gap:11px}
+.subs{position:absolute;left:14px;right:14px;top:520px;height:38px;display:flex;gap:11px}
 /* لوحات نحاس محفورة زي لوحة الفوازير بالظبط */
 .brass{position:relative;flex:1;border-radius:7px;display:grid;place-items:center;padding-bottom:1px;
   font-size:11.5px;font-weight:900;color:#241000;letter-spacing:0;
@@ -110,12 +116,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
              radial-gradient(ellipse at 50% 116%,rgba(0,0,0,.42),transparent 60%),
              radial-gradient(ellipse at 50% 6%,rgba(255,235,190,.22),transparent 44%);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)}
-.g b{font-size:10.5px;font-weight:900;line-height:1.15;color:#ffeec4;
-  text-shadow:0 1px 0 rgba(0,0,0,.95),0 -1px 0 rgba(255,240,200,.14)}
+.g b{font-size:10px;font-weight:900;line-height:1.15;color:#ffe9bd;
+  padding:1.5px 8px 2px;border-radius:99px;
+  background:linear-gradient(180deg,rgba(40,20,8,.90),rgba(16,7,4,.94));
+  border:1px solid rgba(238,196,126,.5);
+  box-shadow:inset 0 1px 0 rgba(255,238,196,.28),0 2px 6px rgba(0,0,0,.65);
+  text-shadow:0 1px 2px rgba(0,0,0,.95)}
+/* ظل التجويف على الرخام */
+.g::after{content:'';position:absolute;top:50px;left:50%;width:66px;height:16px;margin-left:-33px;
+  border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.6),rgba(0,0,0,.18) 62%,transparent 82%);
+  filter:blur(3px);pointer-events:none}
 
 /* ================= ٧. بانر الساحة ================= */
 .arena{position:absolute;left:14px;right:14px;top:704px;height:58px;border-radius:7px;padding:0;
-  background:linear-gradient(180deg,#4b3018 0%,#2d1b0d 46%,#1c1007 100%);
+  background:linear-gradient(180deg,#5a3a1c 0%,#33200f 44%,#1b0f07 100%);
   box-shadow:inset 0 3px 6px rgba(0,0,0,.75),inset 0 -2px 0 rgba(255,226,170,.20),
     inset 0 0 0 1px rgba(122,84,38,.95),inset 0 0 0 1.5px rgba(206,164,86,.42),
     0 1px 0 rgba(255,226,170,.26),0 13px 18px -13px rgba(0,0,0,.95)}
@@ -123,10 +137,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .arena .in{position:absolute;inset:5px;border-radius:3px;overflow:hidden;
   box-shadow:inset 0 8px 14px rgba(0,0,0,.9),inset 0 -5px 11px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,224,166,.34)}
 .arena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;
-  filter:brightness(.9) saturate(.92) sepia(.12)}
+  filter:brightness(.72) saturate(.86) sepia(.16) contrast(1.04)}
 .arena .veil{position:absolute;inset:0;background:
-  linear-gradient(270deg,rgba(22,10,38,.94) 0%,rgba(22,10,38,.66) 38%,rgba(22,10,38,.06) 72%),
-  linear-gradient(180deg,rgba(0,0,0,.28),transparent 40%,rgba(0,0,0,.30))}
+  linear-gradient(270deg,rgba(20,9,34,.95) 0%,rgba(20,9,34,.66) 42%,rgba(20,9,34,.14) 76%),
+  linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.10) 36%,rgba(0,0,0,.48))}
 .arena .at{position:absolute;top:0;bottom:0;right:13px;display:flex;flex-direction:column;justify-content:center;gap:0;text-align:right}
 .arena .at b{font-size:14px;font-weight:900;color:#fff3d2;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .arena .at i{font-size:9px;font-style:normal;font-weight:700;color:#e0c9a0}
