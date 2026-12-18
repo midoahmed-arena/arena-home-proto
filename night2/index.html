@@ -20,12 +20,12 @@ body{background:#04060c}
 .scroller{height:100%}
 
 /* ================= HERO ================= */
-.hero{position:relative;height:580px;overflow:hidden}
+.hero{position:relative;height:556px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform:scale(1)}
 .hero::after{content:'';position:absolute;inset:0;
   background:
     radial-gradient(110% 45% at 20% 18%,rgba(255,190,90,.10),transparent 62%),
-    linear-gradient(180deg,rgba(4,7,14,.42) 0%,rgba(4,7,14,0) 15%,rgba(4,7,14,0) 55%,rgba(4,7,14,.45) 76%,rgba(4,7,14,.88) 92%,#05080f 100%)}
+    linear-gradient(180deg,rgba(4,7,14,.40) 0%,rgba(4,7,14,0) 14%,rgba(4,7,14,0) 58%,rgba(4,7,14,.40) 78%,rgba(4,7,14,.85) 91%,#05080f 100%)}
 .topbar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;
   padding:calc(10px + env(safe-area-inset-top)) 14px 0;gap:10px}
 .who{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border-radius:99px;
@@ -54,18 +54,18 @@ body{background:#04060c}
   color:#ffe6b6;background:rgba(18,6,32,.55);border:1px solid rgba(255,215,122,.28);backdrop-filter:blur(4px)}
 
 /* ================= CTA ================= */
-.sect{padding:0 16px 108px;position:relative;z-index:3;margin-top:-80px}
+.sect{padding:0 16px 108px;position:relative;z-index:3;margin-top:0;padding-top:12px}
 .cta{margin-top:0}
-.brandline{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 10px}
-.brandline img{width:112px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.65))}
-.brandline .tag{font-size:10px;font-weight:800;letter-spacing:3.5px;color:#ffdf9e;opacity:.82;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.brandline{display:flex;align-items:center;justify-content:center;gap:13px;padding:0 0 12px}
+.brandline img{width:76px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))}
+.brandline .tag{font-size:10px;font-weight:800;letter-spacing:2.5px;color:#ffdf9e;opacity:.85;line-height:1.5;text-align:right;text-shadow:0 2px 6px rgba(0,0,0,.85);max-width:150px}
 .btn-art{position:relative;width:100%;height:96px;background-image:url('art/btn.webp');
   background-size:100% 100%;background-repeat:no-repeat;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:1px;transition:transform .12s}
+  align-items:center;justify-content:center;gap:3px;padding-bottom:12px;transition:transform .12s}
 .btn-art:active{transform:scale(.975)}
-.btn-art .t{font-size:23px;font-weight:900;color:#fff3cf;letter-spacing:.3px;
+.btn-art .t{font-size:20px;line-height:1;font-weight:900;color:#fff3cf;letter-spacing:.3px;
   text-shadow:0 2px 0 #6b4408,0 0 18px rgba(255,196,90,.7)}
-.btn-art .s{font-size:11px;font-weight:700;color:#e8c98f;opacity:.95}
+.btn-art .s{font-size:9.5px;line-height:1;font-weight:700;color:#e8c98f;opacity:.9}
 .btn-art::after{content:'';position:absolute;inset:22% 16%;border-radius:99px;pointer-events:none;
   box-shadow:0 0 26px rgba(255,196,90,.35)}
 .pair{display:flex;gap:10px;margin-top:10px}
@@ -182,7 +182,7 @@ body{background:#04060c}
     </header>
 
     <main class="sect">
-      <div class="brandline"><img src="../assets/logo-mark.webp" alt="اديني عقلك"><span class="tag">ألعاب ذكاء… ومزاج… وأصحاب</span></div>
+      <div class="brandline"><img src="../assets/logo-mark.webp" alt="اديني عقلك"><span class="tag">ألعاب ذكاء…<br>ومزاج… وأصحاب</span></div>
       <div class="cta">
         <button class="btn-art" data-act="quick">
           <span class="t">العب الآن</span>
