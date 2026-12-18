@@ -203,7 +203,7 @@ h4{font-size:17px;line-height:1.3;color:var(--gold-300)}
 .sw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#170c05;border:1px solid #a87a2244}
 .sw .box{width:38px;height:38px;border-radius:10px;flex:none;border:1px solid #ffffff22}
 .sw .nm{font-size:13px;font-weight:700;color:var(--cream)}
-.sw .hx{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);direction:ltr}
+.sw .hx,.hx{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate;display:inline-block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 /* ===== الخطوط ===== */
@@ -321,7 +321,7 @@ h4{font-size:17px;line-height:1.3;color:var(--gold-300)}
       <div class="tile press"><div class="ico"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="nm">مضغوط</div><div class="mt">تحت لتحت</div></div>
       <div class="tile off"><div class="ico"><svg class="ic"><use href="#i-lock"/></svg></div><div class="nm">مقفول</div><div class="mt">مش متاح</div></div>
     </div>
-    <p class="note">الخلفية خشب غامق، حد دهبي رفيع، خط دهبي داخلي، ظل تلاتي 6px بلون #0B0502. المضغوط ينزل 4px ويقل الظل لـ2px. المقفول شفاف ٤٢٪ ومن غير ظل.</p>
+    <p class="note">الخلفية خشب غامق، حد دهبي رفيع، خط دهبي داخلي، ظل تلاتي 6px بلون <span class="hx">#0B0502</span>. المضغوط ينزل 4px ويقل الظل لـ2px. المقفول شفاف ٤٢٪ ومن غير ظل.</p>
   </div>
 
   <!-- اللوحة -->
@@ -344,7 +344,7 @@ h4{font-size:17px;line-height:1.3;color:var(--gold-300)}
       <button class="btn warn">حذف الصديق</button>
       <button class="btn pri off">مقفول</button>
     </div>
-    <p class="note">الأساسي دهبي بتدرّج فاتح→غامق ونص بني #3A2000 وظل 5px. الثانوي بني غامق بحد دهبي ونص دهبي. التحذير أحمر طوبي. المضغوط ينزل 3px ويقل الظل لـ2px.</p>
+    <p class="note">الأساسي دهبي بتدرّج فاتح→غامق ونص بني <span class="hx">#3A2000</span> وظل 5px. الثانوي بني غامق بحد دهبي ونص دهبي. التحذير أحمر طوبي. المضغوط ينزل 3px ويقل الظل لـ2px.</p>
   </div>
 
   <!-- الشيت -->
