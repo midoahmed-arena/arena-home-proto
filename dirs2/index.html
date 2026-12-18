@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اديني عقلك — ٣ اتجاهات جديدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b0910;font-family:'Cairo',sans-serif;color:#fff}
+.wrap{display:flex;gap:26px;padding:26px;align-items:flex-start}
+.phone{width:393px;height:852px;position:relative;overflow:hidden;flex:0 0 auto;border-radius:22px;
+  box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.scroll{position:absolute;inset:0;overflow:hidden}
+.lbl{position:absolute;top:-22px;left:2px;font-size:12px;font-weight:700;opacity:.5}
+.host{position:relative;padding-top:24px}
+/* shared bits */
+.logo{display:block;width:214px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.banner{position:relative;border-radius:16px;overflow:hidden;height:104px}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:10px 12px;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.05) 70%)}
+.banner b{font-size:16px;font-weight:900;line-height:1.1}
+.banner span{font-size:10.5px;opacity:.85;margin-top:1px}
+.banner i{position:absolute;top:9px;left:10px;font-style:normal;font-size:10.5px;font-weight:900;
+  padding:4px 11px;border-radius:8px;background:linear-gradient(180deg,#ffe6a3,#e0a63a);color:#2b1200}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.clip{position:relative;max-height:202px;overflow:hidden}
+.clip::after{content:'';position:absolute;left:0;right:0;bottom:0;height:44px;pointer-events:none}
+.d1 .clip::after{background:linear-gradient(180deg,rgba(6,6,14,0),rgba(6,6,14,.96))}
+.d2 .clip::after{background:linear-gradient(180deg,rgba(10,5,7,0),rgba(10,5,7,.96))}
+.more{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10.5px;font-weight:800;margin-top:6px}
+.d1 .more{color:#ffd27a}.d2 .more{color:#ffd27a}
+.tile{position:relative;border-radius:14px;padding:10px 9px 9px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;aspect-ratio:1/1.12}
+.tile img{width:40px;height:40px;object-fit:contain}
+.tile b{font-size:11.5px;font-weight:900;text-align:center;line-height:1.1}
+.tile .mt{font-size:9px;opacity:.6}
+.tile .rb{position:absolute;top:6px;right:6px;font-size:8px;font-weight:900;padding:2px 6px;border-radius:99px}
+.arena{position:relative;border-radius:16px;overflow:hidden;height:64px;margin-top:10px}
+.arena img.bg{width:100%;height:100%;object-fit:cover;display:block}
+.arena .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15))}
+.arena b{font-size:14px;font-weight:900;display:block}
+.arena span.s{font-size:9.5px;opacity:.75}
+.sect{display:flex;align-items:center;gap:8px;margin:14px 0 8px}
+.sect h2{margin:0;font-size:14px;font-weight:900}
+.sect .ln{flex:1;height:1px}
+
+/* ================= 1 · ليل القاهرة × الشخصية ================= */
+.d1{background:#05080f}
+.d1 .scene{position:absolute;inset:0}
+.d1 .scene img.bg{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.d1 .scene::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(3,6,14,.62) 0%,rgba(3,6,14,.12) 26%,rgba(3,6,14,0) 46%,rgba(3,6,14,.55) 68%,#05080f 88%)}
+.d1 .king{position:absolute;right:2px;bottom:262px;width:172px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.75))}
+.d1 .king::after{content:'';position:absolute;left:8%;right:8%;bottom:-8px;height:20px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,190,90,.35),transparent)}
+.d1 .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 14px 10px;z-index:5}
+.d1 .who{display:flex;align-items:center;gap:8px;background:rgba(8,14,24,.55);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,205,120,.28);border-radius:14px;padding:5px 10px 5px 6px}
+.d1 .who .av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:13px;
+  color:#20140a;background:linear-gradient(160deg,#ffe0a0,#c9922f)}
+.d1 .who .nm{font-size:11.5px;font-weight:800;line-height:1.1}
+.d1 .who .lv{font-size:9px;color:#ffd27a;font-weight:700}
+.d1 .coin{display:flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:12px;font-size:12px;
+  font-weight:900;background:rgba(8,14,24,.6);border:1px solid rgba(255,205,120,.35);backdrop-filter:blur(8px)}
+.d1 .logo{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:206px;
+  filter:drop-shadow(0 0 26px rgba(255,190,90,.45))}
+.d1 .tagline{position:absolute;top:170px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:700;
+  letter-spacing:3px;color:#ffdf9e;opacity:.9}
+.d1 .sheet{position:absolute;left:0;right:0;bottom:0;top:556px;border-radius:26px 26px 0 0;padding:14px 14px 0;overflow:hidden;
+  background:linear-gradient(180deg,rgba(14,12,26,.82),rgba(6,6,14,.96) 42%);
+  border-top:1px solid rgba(255,205,120,.28);backdrop-filter:blur(10px);
+  box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+.d1 .banner{border:1px solid rgba(255,205,120,.25)}
+.d1 .tile{background:linear-gradient(180deg,rgba(30,24,44,.9),rgba(12,10,22,.95));
+  border:1px solid rgba(255,205,120,.16);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.d1 .tile .rb{background:linear-gradient(180deg,#ffe6a3,#e0a63a);color:#2b1200}
+.d1 .sect .ln{background:linear-gradient(90deg,transparent,rgba(255,205,120,.35),transparent)}
+.d1 .sect h2{color:#ffe9c2}
+.d1 .nav{position:absolute;left:12px;right:12px;bottom:12px;height:62px;border-radius:20px;z-index:6;
+  display:flex;align-items:center;justify-content:space-around;
+  background:linear-gradient(180deg,#1a1424,#080810);
+  border:1px solid rgba(255,205,120,.28);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 26px rgba(255,180,80,.12)}
+.d1 .nav .tb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:#c9b79a}
+.d1 .nav .tb img{width:22px;height:22px;opacity:.85}
+.d1 .nav .tb.on{color:#ffd27a}
+.d1 .nav .tb.on img{opacity:1;filter:drop-shadow(0 0 10px rgba(255,200,110,.8))}
+
+/* ================= 2 · المسرح ================= */
+.d2{background:#0a0507}
+.d2 .stage{position:absolute;left:0;right:0;top:0;height:470px;overflow:hidden}
+.d2 .stage img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.d2 .stage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,7,.55),transparent 30%,rgba(10,5,7,.15) 60%,#0a0507 97%)}
+.d2 .marquee{position:absolute;top:52px;left:50%;transform:translateX(-50%);padding:8px 18px 10px;z-index:4;
+  border-radius:10px;background:linear-gradient(180deg,rgba(26,8,12,.92),rgba(12,4,6,.95));
+  border:1.5px solid rgba(255,196,90,.55);box-shadow:0 0 28px rgba(255,170,60,.35),inset 0 0 22px rgba(255,150,40,.18)}
+.d2 .marquee .logo{width:168px;filter:drop-shadow(0 0 14px rgba(255,190,90,.8))}
+.d2 .marquee .bl{position:absolute;top:-6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.d2 .marquee .bl i{width:5px;height:5px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px #ffb347}
+.d2 .topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px 14px;z-index:5}
+.d2 .topbar .who{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800}
+.d2 .topbar .av{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;
+  color:#2b1200;background:linear-gradient(160deg,#ffe6a3,#c9922f)}
+.d2 .topbar .coin{font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:10px;
+  background:rgba(20,8,10,.75);border:1px solid rgba(255,196,90,.4)}
+.d2 .ticket{position:absolute;top:392px;left:16px;right:16px;height:66px;z-index:6;display:flex;align-items:center;
+  justify-content:space-between;padding:0 14px;border-radius:12px;
+  background:linear-gradient(180deg,#ffe6a3,#e0a63a);color:#2b1200;
+  box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.28)}
+.d2 .ticket::before,.d2 .ticket::after{content:'';position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+  background:#0a0507;transform:translateY(-50%)}
+.d2 .ticket::before{left:-8px}.d2 .ticket::after{right:-8px}
+.d2 .ticket b{font-size:16px;font-weight:900;display:block;line-height:1.1}
+.d2 .ticket span{font-size:10px;font-weight:700;opacity:.75}
+.d2 .ticket .go{font-size:12px;font-weight:900;padding:7px 14px;border-radius:9px;background:#2b1200;color:#ffe6a3}
+.d2 .floor{position:absolute;left:0;right:0;top:466px;bottom:0;padding:14px 14px 96px;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,170,70,.14),transparent 60%),linear-gradient(180deg,#120a0c,#0a0507)}
+.d2 .banner{border:1px solid rgba(255,196,90,.28);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.d2 .grid{gap:10px}
+.d2 .tile{background:linear-gradient(180deg,rgba(38,16,18,.9),rgba(16,7,9,.96));
+  border:1px solid rgba(255,196,90,.22);box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,160,.12)}
+.d2 .tile::after{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;
+  background:radial-gradient(90% 60% at 50% -10%,rgba(255,200,120,.16),transparent 60%)}
+.d2 .tile .rb{background:#c8102e;color:#fff}
+.d2 .sect h2{color:#ffe1a8}
+.d2 .sect .ln{background:linear-gradient(90deg,transparent,rgba(255,196,90,.4),transparent)}
+.d2 .arena{height:58px}
+.d2 .nav{position:absolute;left:0;right:0;bottom:0;height:80px;z-index:7;display:flex;align-items:center;
+  justify-content:space-around;padding:0 8px 10px;
+  background:linear-gradient(180deg,#1e0a0e,#0a0406);border-top:1px dashed rgba(255,196,90,.45)}
+.d2 .nav .tb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:#c8a98f}
+.d2 .nav .tb img{width:22px;height:22px;opacity:.8}
+.d2 .nav .tb.on{color:#ffd27a}.d2 .nav .tb.on img{opacity:1;filter:drop-shadow(0 0 10px rgba(255,190,90,.85))}
+
+/* ================= 3 · الجريدة ================= */
+.d3{background:#efe6d3;color:#1d1a16}
+.d3 .paper{position:absolute;inset:0;padding:12px 14px 96px;overflow:hidden;
+  background:
+   radial-gradient(120% 40% at 50% 0%,rgba(255,255,255,.7),transparent 60%),
+   repeating-linear-gradient(0deg,rgba(120,100,70,.05) 0 1px,transparent 1px 3px),
+   linear-gradient(180deg,#f4ecdb,#e7dcc4)}
+.d3 .mast{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px;border-bottom:2.5px solid #1d1a16}
+.d3 .mast .logo{width:180px;filter:none}
+.d3 .mast .ed{text-align:center;font-size:8.5px;font-weight:800;line-height:1.35;color:#6b5f4a}
+.d3 .mast .ed b{display:block;font-size:9.5px;color:#1d1a16}
+.d3 .rule{display:flex;align-items:center;gap:8px;margin:6px 0 8px;font-size:8.5px;font-weight:800;color:#6b5f4a}
+.d3 .rule .l{flex:1;height:1px;background:#b9ab8e}
+.d3 .lead{display:grid;grid-template-columns:1.35fr 1fr;gap:9px;padding-bottom:9px;border-bottom:1px solid #b9ab8e}
+.d3 .lead h1{margin:0;font-size:21px;font-weight:900;line-height:1.15;letter-spacing:-.3px}
+.d3 .lead p{margin:4px 0 0;font-size:9.5px;line-height:1.5;color:#4a4234}
+.d3 .lead .ph{position:relative;border:1px solid #b9ab8e;padding:3px;background:#fff}
+.d3 .lead .ph img{width:100%;height:96px;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05)}
+.d3 .lead .cap{font-size:7.5px;color:#6b5f4a;margin-top:2px;line-height:1.3}
+.d3 .lead .stamp{position:absolute;bottom:6px;left:6px;font-size:8px;font-weight:900;padding:2px 7px;border-radius:3px;
+  background:#c8102e;color:#fff}
+.d3 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px}
+.d3 .cols .col{display:flex;flex-direction:column}
+.d3 .ad{padding:7px 0;border-bottom:1px dotted #b9ab8e;display:flex;gap:7px;align-items:flex-start}
+.d3 .ad img{width:26px;height:26px;object-fit:contain;filter:grayscale(.35) contrast(1.1)}
+.d3 .ad b{font-size:10.5px;font-weight:900;display:block;line-height:1.15}
+.d3 .ad span{font-size:8px;color:#6b5f4a;line-height:1.3;display:block}
+.d3 .ad .tag{font-size:7px;font-weight:900;color:#c8102e}
+.d3 .promo{margin-top:9px;border:1.5px solid #1d1a16;padding:8px 10px;display:flex;align-items:center;justify-content:space-between}
+.d3 .promo b{font-size:13px;font-weight:900}
+.d3 .promo span{font-size:8.5px;color:#4a4234;display:block}
+.d3 .promo .go{font-size:10px;font-weight:900;padding:6px 12px;background:#1d1a16;color:#f4ecdb}
+.d3 .board{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.d3 .board>div{display:flex;align-items:center;gap:7px;border:1px solid #c3b494;padding:6px 8px;background:rgba(255,255,255,.35)}
+.d3 .board b{font-size:11px;width:14px;color:#8a6a1e}
+.d3 .board span{font-size:10.5px;font-weight:800;flex:1}
+.d3 .board i{font-style:normal;font-size:9.5px;color:#4a4234}
+.d3 .board .me{background:#1d1a16;color:#f4ecdb;border-color:#1d1a16}
+.d3 .board .me b{color:#ffd27a}.d3 .board .me i{color:#e3d6ba}
+.d3 .foot{margin-top:10px;padding-top:7px;border-top:2px solid #1d1a16;font-size:8px;color:#6b5f4a;text-align:center}
+.d3 .nav{position:absolute;left:0;right:0;bottom:0;height:74px;display:flex;align-items:center;justify-content:space-around;
+  background:#1d1a16;color:#f4ecdb;z-index:6;padding-bottom:8px}
+.d3 .nav .tb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8.5px;color:#b8ab90}
+.d3 .nav .tb img{width:21px;height:21px;opacity:.75;filter:grayscale(1) brightness(1.6)}
+.d3 .nav .tb.on{color:#ffd27a}.d3 .nav .tb.on img{opacity:1;filter:grayscale(1) brightness(2)}
+</style></head>
+<body>
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<div class="host"><span class="lbl">١ · ليل القاهرة × شخصيتنا</span>
+<div class="phone d1">
+  <div class="scene"><img class="bg" src="art/cairo.png" alt=""></div>
+  <div class="bar">
+    <div class="who"><span class="av">م</span><span><span class="nm">ميدو</span><br><span class="lv">مستوى ٧</span></span></div>
+    <div class="coin">104,688 <span style="opacity:.5">+</span></div>
+  </div>
+  <img class="logo" src="../assets/logo.webp" alt="اديني عقلك">
+  <div class="tagline">ألعاب ذكاء… ومزاج… وأصحاب</div>
+  <div class="king"><img src="art/king.webp" style="width:100%;display:block"></div>
+  <div class="sheet">
+    <div class="banner"><img src="art/banner.webp" alt=""><div class="ov"><b>الفوازير</b><span>٧ أسئلة… وشوف دماغك فين</span><i>ابدأ</i></div></div>
+    <div class="sect"><h2>ألعابنا</h2><span class="ln"></span></div>
+    <div class="clip" style="max-height:none"><div class="grid" data-grid></div></div>
+  </div>
+  <nav class="nav" data-nav></nav>
+</div></div>
+
+<!-- ============ 2 ============ -->
+<div class="host"><span class="lbl">٢ · المسرح</span>
+<div class="phone d2">
+  <div class="stage"><img src="art/stage.png" alt=""></div>
+  <div class="topbar">
+    <div class="who"><span class="av">م</span><span>ميدو · مستوى ٧</span></div>
+    <div class="coin">104,688 +</div>
+  </div>
+  <div class="marquee"><div class="bl"><i></i><i></i><i></i><i></i><i></i></div><img class="logo" src="../assets/logo.webp" alt="اديني عقلك"></div>
+  <div class="ticket"><div><b>العب الآن</b><span>خصم عشوائي في ١٠ ثواني</span></div><span class="go">ادخل</span></div>
+  <div class="floor">
+    <div class="banner"><img src="art/banner.webp" alt=""><div class="ov"><b>الفوازير</b><span>٧ أسئلة… وشوف دماغك فين</span><i>ابدأ</i></div></div>
+    <div class="sect"><h2>على المسرح</h2><span class="ln"></span></div>
+    <div class="clip"><div class="grid" data-grid></div></div>
+    <div class="more">٦ ألعاب · شوف الكل ←</div>
+    <div class="arena"><img class="bg" src="../assets/ic-arena.webp" alt=""><div class="ov"><div><b>امسك نفسك</b><span class="s">آخر واحد يقف ياخد الكل</span></div><span style="font-size:16px">▶</span></div></div>
+  </div>
+  <nav class="nav" data-nav></nav>
+</div></div>
+
+<!-- ============ 3 ============ -->
+<div class="host"><span class="lbl">٣ · الجريدة</span>
+<div class="phone d3">
+  <div class="paper">
+    <div class="mast">
+      <img class="logo" src="../assets/logo.webp" alt="اديني عقلك">
+      <div class="ed"><b>العدد ٤٨</b>الجمعة ١٨ ديسمبر<br>نسخة اللاعبين</div>
+    </div>
+    <div class="rule"><span>ألعاب ذكاء ومزاج</span><span class="l"></span><span>الفوازير · الأصدقاء · البطولة</span></div>
+    <div class="lead">
+      <div>
+        <h1>الفوازير رجعت بأسئلة جديدة كل يوم</h1>
+        <p>سبع أسئلة سريعة، وكل يوم حاجة جديدة. جاوب صح واعرف دماغك فين وسط أصحابك.</p>
+        <div style="margin-top:6px;display:flex;gap:6px">
+          <span style="font-size:9px;font-weight:900;background:#1d1a16;color:#f4ecdb;padding:5px 12px">ابدأ الفوازير</span>
+          <span style="font-size:9px;font-weight:900;border:1px solid #1d1a16;padding:4px 11px">الأصدقاء</span>
+        </div>
+      </div>
+      <div class="ph"><img src="art/banner.webp" alt=""><div class="stamp">جديد</div><div class="cap">الفوازير — ٧ أسئلة كل يوم</div></div>
+    </div>
+    <div class="rule"><span>إعلانات اللاعبين</span><span class="l"></span><span>٦ ألعاب</span></div>
+    <div class="cols">
+      <div class="col" data-col="0"></div>
+      <div class="col" data-col="1"></div>
+    </div>
+    <div class="promo"><div><b>امسك نفسك</b><span>آخر واحد يقف ياخد الكل</span></div><span class="go">▶ ادخل</span></div>
+    <div class="rule" style="margin-top:10px"><span>بطولة الأسبوع</span><span class="l"></span><span>بتخلص الجمعة</span></div>
+    <div class="board">
+      <div><b>١</b><span>توتة</span><i>12,400</i></div>
+      <div><b>٢</b><span>كريم</span><i>10,950</i></div>
+      <div><b>٣</b><span>هع</span><i>9,300</i></div>
+      <div class="me"><b>٤</b><span>أنت</span><i>8,100</i></div>
+    </div>
+    <div class="foot">اديني عقلك — كل الألعاب في مكان واحد · العدد ٤٨</div>
+  </div>
+  <nav class="nav" data-nav></nav>
+</div></div>
+
+</div>
+<script>
+const GAMES=[
+ ['فك السهام','ألغاز سريعة','../assets/ic-arrows.webp','جديد'],
+ ['مزاد الكورة','مزاد مباشر','../assets/ic-auction.webp','مباشر'],
+ ['دماغك فين','معلومات عامة','../assets/ic-party.webp',''],
+ ['يا تصيب يا تخيب','حظ','../assets/ic-wheel.webp',''],
+ ['كنوز العجوز','حظ','../assets/ic-chest.webp',''],
+ ['سخن عقلك','تحدي سريع','../assets/ic-quiz.webp','']
+];
+const TABS=[['tab-crown','الرئيسية'],['tab-friends','الأصدقاء'],['tab-trophy','البطولة'],['tab-gift','المكافآت'],['tab-shop','المتجر']];
+document.querySelectorAll('[data-grid]').forEach(el=>{
+  el.innerHTML=GAMES.map(([n,m,ic,rb])=>`<div class="tile"><img src="${ic}" alt=""><b>${n}</b><span class="mt">${m}</span>${rb?`<span class="rb">${rb}</span>`:''}</div>`).join('');
+});
+document.querySelectorAll('[data-nav]').forEach(el=>{
+  el.innerHTML=TABS.map(([ic,n],i)=>`<div class="tb ${i?'':'on'}"><img src="../assets/${ic}.webp" alt=""><span>${n}</span></div>`).join('');
+});
+document.querySelectorAll('[data-col]').forEach(el=>{
+  const half=GAMES.filter((_,i)=>i%2===+el.dataset.col);
+  el.innerHTML=half.map(([n,m,ic,rb])=>`<div class="ad"><img src="${ic}" alt=""><div><b>${n}</b><span>${m}${rb?' · <span class="tag">'+rb+'</span>':''}</span></div></div>`).join('');
+});
+</script>
+</body></html>
