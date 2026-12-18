@@ -19,7 +19,7 @@ const NEED={
   dark:[['bg','art/dark.webp'],['gate','art2/dark-gate.png'],['bat','art2/dark-bat.png']],
   bolt:[['bg','art/bolt.webp']],
   devil:[['bg','art/devil.webp'],['fire','art2/devil-fire.png'],['demon','art2/devil-demon.png']],
-  king:[['bg','art2/king-hall.png'],['car','art2/king-carriage.png'],['hA','art2/king-horse-a.png'],['hB','art2/king-horse-b.png'],['wh','art2/king-wheel.png'],['king','art/king-mascot.webp']]
+  king:[['bg','art2/king-hall.png'],['car','art2/king-carriage.png'],['hA','art2/king-horse-a.png'],['hB','art2/king-horse-b.png'],['wh','art2/king-wheel.png'],['king','art/king-mascot.webp'],['w1','art2/king-w1.png'],['w2','art2/king-w2.png'],['w3','art2/king-w3.png'],['w4','art2/king-w4.png']]
 };
 const ART={};
 function loadAll(list){
@@ -424,121 +424,129 @@ function sceneDevil(t){
 
 /* ============ KING ============ */
 const conf=[...Array(80)].map(()=>({x:R(),y:R(),s:4+R()*8,sp:0.16+R()*0.30,ph:R()*6.28,sw:14+R()*40,rot:R()*6.28,vr:(R()-.5)*4,c:R()<0.6?'255,214,120':'255,246,220'}));
-const STOP=3050;
+const bokeh=[...Array(7)].map(()=>({x:R(),y:R(),s:10+R()*16,sp:0.10+R()*0.16,ph:R()*6.28,sw:20+R()*50}));
 const kc=document.createElement('canvas'),kctx=kc.getContext('2d');
-function sceneKing(t){
-  bgTransform(1.0+t/DUR*0.05,-3*t/DUR);
-  drawBgImage();
-  const e=easeOut(seg(t,120,STOP));
-  const baseW=470;
-  const carW=baseW*lerp(0.26,1,e), carH=carW*ART.car.height/ART.car.width;
-  const doorX=W*0.30, doorY=H*0.40;
-  let carX=lerp(doorX,W*0.50,e), carY=lerp(doorY,H*0.60,e);
-  carY+=Math.sin(t/70)*4*(1-e*0.6);
-  const since=t-STOP;
-  if(since>0)carY-=10*Math.sin(since/110)*Math.exp(-since/260);
-  // wheels
-  const wa=e*15;
+const CAR={t0:280,t1:2600,x0:0.30,y0:0.44,s0:0.30,x1:0.235,y1:0.615,s1:0.88};
+const KW={t0:820,t1:4620,x0:0.345,y0:0.500,s0:0.38,x1:0.585,y1:0.800,s1:1.0};
+function carPos(t){
+  const k=seg(t,CAR.t0,CAR.t1),e=easeOut(k);
+  return {x:lerp(CAR.x0*W,CAR.x1*W,e),y:lerp(CAR.y0*H,CAR.y1*H,e),s:lerp(CAR.s0,CAR.s1,e),k:k,e:e};
+}
+function drawCarriage(t){
+  if(!ART.car)return;
+  const c=carPos(t);
+  const carW=470*c.s, carH=carW*ART.car.height/ART.car.width;
+  const sway=Math.sin(t/420)*0.012*(1-c.e*0.5);
+  g.save();
+  g.translate(c.x,c.y);
+  g.rotate(sway);
+  // wheels spin with travel distance
+  const wa=c.e*17;
   if(ART.wh){
     const wd=carW*0.36;
     [[-0.26,0.40],[0.20,0.42]].forEach(([ox,oy],i)=>{
-      const x=carX+carW*ox, y=carY+carH*oy;
-      g.save();g.translate(x,y);g.rotate(wa*(i?1.06:1));
+      g.save();g.translate(carW*ox,carH*oy);g.rotate(wa*(i?1.06:1));
       g.drawImage(ART.wh,-wd/2,-wd/2,wd,wd);
       g.restore();
     });
   }
-  // carriage
-  g.drawImage(ART.car,carX-carW/2,carY-carH/2,carW,carH);
-  // horses in front, 2-frame gallop while moving
-  const hsrc=ART.hA?((t<STOP&&((t/110|0)%2))?ART.hB||ART.hA:ART.hA):null;
+  g.drawImage(ART.car,-carW/2,-carH/2,carW,carH);
+  // horses: two-frame gallop while moving
+  const moving=t<CAR.t1;
+  const hsrc=moving?(((t/110|0)%2)?(ART.hB||ART.hA):ART.hA):ART.hA;
   if(hsrc){
     const hw=carW*0.76, hh=hw*hsrc.height/hsrc.width;
-    const hx=carX+carW*0.24, hy=carY+carH*0.16+(t<STOP?Math.sin(t/95)*3:Math.sin(t/420)*1.5);
+    const hx=carW*0.24, hy=carH*0.16+(moving?Math.sin(t/95)*3:Math.sin(t/420)*1.5);
     g.drawImage(hsrc,hx-hw/2,hy-hh/2,hw,hh);
   }
+  g.restore();
   // dust under the wheels while moving
-  if(t<STOP&&e>0.05){
+  if(t<CAR.t1&&c.e>0.05){
     g.globalCompositeOperation='lighter';
     for(let i=0;i<6;i++){
-      const ph=i*1.1, yy=carY+carH*0.46, xx=carX-carW*0.3+i*carW*0.13;
-      const a=0.12*(1-e)*Math.abs(Math.sin(t/160+ph));
-      g.fillStyle=radial(xx,yy,0,carW*0.13,[[0,'rgba(255,235,190,'+a+')'],[1,'rgba(255,210,140,0)']]);
-      g.beginPath();g.arc(xx,yy,carW*0.13,0,6.283);g.fill();
+      const ph=i*1.1, yy=c.y+carH*0.44, xx=c.x-carW*0.30+i*carW*0.13;
+      const a=0.14*(1-c.e)*Math.abs(Math.sin(t/160+ph));
+      g.fillStyle=radial(xx,yy,0,carW*0.14,[[0,'rgba(255,235,190,'+a+')'],[1,'rgba(255,210,140,0)']]);
+      g.beginPath();g.arc(xx,yy,carW*0.14,0,6.283);g.fill();
     }
     g.globalCompositeOperation='source-over';
   }
-  // burst the moment it stops: it rises, covers the changeover, then clears
-  const bIn=seg(t,3050,3470), bOut=1-seg(t,3760,4420);
-  const cover=Math.min(bIn,bOut);
-  if(cover>0.005){
+}
+function kingTinted(img,w,h){
+  const wi=Math.ceil(w),hi=Math.ceil(h);
+  if(kc.width!==wi||kc.height!==hi){kc.width=wi;kc.height=hi}
+  kctx.setTransform(1,0,0,1,0,0);kctx.clearRect(0,0,wi,hi);
+  kctx.drawImage(img,0,0,wi,hi);
+  kctx.globalCompositeOperation='source-atop';
+  const tg=kctx.createLinearGradient(0,0,wi*0.5,hi);
+  tg.addColorStop(0,'rgba(255,216,145,0.24)');
+  tg.addColorStop(0.5,'rgba(255,190,110,0.13)');
+  tg.addColorStop(1,'rgba(110,60,150,0.11)');
+  kctx.fillStyle=tg;kctx.fillRect(0,0,wi,hi);
+  kctx.globalCompositeOperation='source-over';
+  return kc;
+}
+function drawKingWalk(t){
+  if(!ART.king)return;
+  const k=seg(t,KW.t0,KW.t1);
+  const e=easeInOut(k);
+  const x=lerp(KW.x0*W,KW.x1*W,e), y=lerp(KW.y0*H,KW.y1*H,e);
+  const sc=lerp(KW.s0,KW.s1,e);
+  const walking=t<KW.t1;
+  const ph=Math.floor((t-KW.t0)/95)%4;
+  const poses=[ART.w1,ART.w2,ART.w3,ART.w4];
+  const bob=walking?Math.sin((t-KW.t0)/95*Math.PI)*3.2*sc:Math.sin(t/520)*1.6;
+  const sway=walking?Math.sin((t-KW.t0)/190)*4*sc:0;
+  const fadeIn=clamp(seg(t,KW.t0,KW.t0+420),0,1);
+  const draw=(img,alpha)=>{
+    if(!img||alpha<=0.01)return;
+    const kh=H*0.40*sc, kw=kh*0.75;
+    const px=x+sway, py=y+bob;
+    const tinted=kingTinted(img,kw,kh);
+    // reflection
+    g.save();
+    g.beginPath();g.rect(0,py,W,H-py);g.clip();
+    g.globalAlpha=0.16*alpha;
+    g.translate(0,py*2);g.scale(1,-0.62);
+    g.drawImage(tinted,px-kw/2,py-kh,kw,kh);
+    g.restore();
+    // contact shadow
+    g.save();
+    g.globalAlpha=0.55*alpha;
+    g.fillStyle=radial(px,py,0,kw*0.46,[[0,'rgba(18,4,28,0.62)'],[0.5,'rgba(18,4,28,0.26)'],[1,'rgba(18,4,28,0)']]);
+    g.beginPath();g.ellipse(px,py,kw*0.46,kw*0.13,0,0,6.283);g.fill();
+    g.restore();
+    // warm rim
     g.globalCompositeOperation='lighter';
-    const bx=W*0.5, by=H*0.46;
-    g.fillStyle=radial(bx,by,0,W*1.05,[[0,'rgba(255,252,240,'+(0.95*cover)+')'],[0.42,'rgba(255,214,130,'+(0.72*cover)+')'],[1,'rgba(255,180,60,0)']]);
-    g.fillRect(0,0,W,H);
-    const rr=(1-cover)*W*1.1;
-    g.strokeStyle='rgba(255,238,180,'+(0.45*cover)+')';g.lineWidth=10*cover+1;
-    g.beginPath();g.arc(bx,by,rr,0,6.283);g.stroke();
+    g.fillStyle=radial(px,py-kh*0.55,0,kw*1.05,[[0,'rgba(255,220,150,'+(0.09*alpha)+')'],[1,'rgba(255,190,80,0)']]);
+    g.fillRect(px-kw,py-kh,kw*2,kh*1.1);
     g.globalCompositeOperation='source-over';
-    g.fillStyle='rgba(255,248,226,'+(0.88*Math.pow(cover,1.4))+')';
-    g.fillRect(0,0,W,H);
+    g.globalAlpha=alpha;
+    g.drawImage(tinted,px-kw/2,py-kh,kw,kh);
+    g.globalAlpha=1;
+  };
+  if(walking){
+    draw(poses[ph]||ART.king,fadeIn);
+  } else {
+    const f=seg(t,KW.t1,KW.t1+200);
+    draw(poses[3]||ART.king,(1-f)*fadeIn);
+    draw(ART.king,f*fadeIn);
   }
-  // the king descends onto the floor
-  if(ART.king){
-    const k=seg(t,3150,4450);
-    if(k>0){
-      const p2=easeInOut(k);
-      const kh=H*0.40, kw=kh*ART.king.width/ART.king.height;
-      const landY=H*0.42;
-      let yy=lerp(-kh*0.80,landY,p2);
-      if(k>=1){const s2=t-4450;yy-=Math.sin(s2/120)*12*Math.exp(-s2/300)}
-      const dx2=W/2-kw/2;
-      const floorY=landY+kh*0.95;
-      // king pre-tinted with the hall's warm light
-      const kwI=Math.ceil(kw),khI=Math.ceil(kh);
-      if(kc.width!==kwI||kc.height!==khI){kc.width=kwI;kc.height=khI}
-      kctx.setTransform(1,0,0,1,0,0);kctx.clearRect(0,0,kwI,khI);
-      kctx.drawImage(ART.king,0,0,kwI,khI);
-      kctx.globalCompositeOperation='source-atop';
-      const tg=kctx.createLinearGradient(0,0,kwI*0.5,khI);
-      tg.addColorStop(0,'rgba(255,216,145,0.26)');
-      tg.addColorStop(0.5,'rgba(255,190,110,0.14)');
-      tg.addColorStop(1,'rgba(110,60,150,0.12)');
-      kctx.fillStyle=tg;kctx.fillRect(0,0,kwI,khI);
-      kctx.globalCompositeOperation='source-over';
-      // floor reflection
-      g.save();
-      g.beginPath();g.rect(0,floorY,W,H-floorY);g.clip();
-      g.globalAlpha=0.18*clamp(k*1.3,0,1);
-      g.translate(0,floorY*2);
-      g.scale(1,-0.62);
-      g.drawImage(kc,dx2,yy,kw,kh);
-      g.restore();
-      // contact shadow
-      g.save();
-      g.globalAlpha=clamp(k*1.5,0,1);
-      const shk=0.45+0.55*p2;
-      g.fillStyle=radial(W/2,floorY,0,kw*0.55*shk,[[0,'rgba(18,4,28,'+(0.55*p2)+')'],[0.5,'rgba(18,4,28,'+(0.26*p2)+')'],[1,'rgba(18,4,28,0)']]);
-      g.beginPath();g.ellipse(W/2,floorY,kw*0.55*shk,kw*0.16*shk,0,0,6.283);g.fill();
-      g.restore();
-      // warm rim light from the hall behind him
-      g.globalCompositeOperation='lighter';
-      g.fillStyle=radial(W/2,yy+kh*0.45,0,kw*1.15,[[0,'rgba(255,220,150,'+(0.10*k)+')'],[1,'rgba(255,190,80,0)']]);
-      g.fillRect(W/2-kw,Math.max(0,yy),kw*2,kh*1.1);
-      g.globalCompositeOperation='source-over';
-      g.globalAlpha=clamp(k*2.4,0,1);
-      g.drawImage(kc,dx2,yy);
-      g.globalAlpha=1;
-      // landing ring on the floor
-      const lr=1-seg(t,4400,4900);
-      if(t>4350&&lr>0.01){
-        g.globalCompositeOperation='lighter';
-        g.strokeStyle='rgba(255,240,190,'+(0.5*lr)+')';g.lineWidth=8*lr+1;
-        g.beginPath();g.ellipse(W/2,floorY,(1-lr)*W*0.70,(1-lr)*W*0.22,0,0,6.283);g.stroke();
-        g.globalCompositeOperation='source-over';
-      }
-    }
-  }
+}
+function sceneKing(t){
+  const cam=1+0.085*easeInOut(clamp(t/DUR,0,1));
+  g.save();
+  g.translate(W*0.5,H*0.62);g.scale(cam,cam);g.translate(-W*0.5,-H*0.62);
+  bgTransform(1.0,0,0);drawBgImage();
+  // the doorway light breathing
+  const [dxp,dyp]=bp(0.26,0.36);
+  g.globalCompositeOperation='lighter';
+  g.fillStyle=radial(dxp,dyp,0,W*0.55,[[0,'rgba(255,232,175,'+(0.10+0.05*Math.sin(t/700))+')'],[1,'rgba(255,200,110,0)']]);
+  g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='source-over';
+  drawKingWalk(t);
+  drawCarriage(t);
+  g.restore();
   // confetti
   conf.forEach(cf=>{
     const y=((cf.y*H+t*cf.sp*H/700)%(H+160))-80;
@@ -547,12 +555,27 @@ function sceneKing(t){
     g.fillStyle='rgba('+cf.c+','+(0.55+0.35*Math.sin(t/300+cf.ph))+')';
     g.fillRect(-cf.s/2,-cf.s/4,cf.s,cf.s/2);g.restore();
   });
-  // light sweep
+  // out-of-focus confetti in front of the camera
+  bokeh.forEach(b=>{
+    const y=((b.y*H+t*b.sp*H/600)%(H+200))-100;
+    const x=b.x*W+Math.sin(t/620+b.ph)*b.sw;
+    g.save();
+    g.shadowColor='rgba(255,220,150,0.85)';g.shadowBlur=22;
+    g.fillStyle='rgba(255,228,168,0.30)';
+    g.beginPath();g.arc(x,y,b.s,0,6.283);g.fill();
+    g.restore();
+  });
+  // light rays from the doorway
   g.globalCompositeOperation='lighter';
-  const sw=((t%2600)/2600), sx=-320+sw*(W+640);
-  const sg=g.createLinearGradient(sx-170,0,sx+170,0);
-  sg.addColorStop(0,'rgba(255,240,190,0)');sg.addColorStop(0.5,'rgba(255,240,190,0.12)');sg.addColorStop(1,'rgba(255,240,190,0)');
-  g.fillStyle=sg;g.fillRect(0,0,W,H);
+  for(let i=0;i<4;i++){
+    const a=0.05+0.02*Math.sin(t/900+i);
+    const rx=bp(0.26,0.30)[0], ry=bp(0.26,0.30)[1];
+    g.save();g.translate(rx,ry);g.rotate(-0.5+i*0.20+Math.sin(t/1400+i)*0.03);
+    const rg=g.createLinearGradient(0,0,W*0.9,0);
+    rg.addColorStop(0,'rgba(255,236,180,'+a+')');rg.addColorStop(1,'rgba(255,220,150,0)');
+    g.fillStyle=rg;g.fillRect(0,-30-i*8,W*0.9,26+i*10);
+    g.restore();
+  }
   g.globalCompositeOperation='source-over';
   vignette(0.78);
 }
