@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اديني عقلك — ليل نيون</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.app{position:relative;width:100%;max-width:430px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:96px}
+.scroll::-webkit-scrollbar{display:none}
+
+body{background:#05060d;color:#eaf6ff}
+.app{background:
+  radial-gradient(600px 380px at 85% -6%,rgba(255,62,165,.28),transparent 62%),
+  radial-gradient(620px 420px at 6% 8%,rgba(53,230,255,.22),transparent 60%),
+  linear-gradient(180deg,#070a16 0%,#04050b 55%,#05060d 100%)}
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.who{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border:1px solid rgba(53,230,255,.35);
+  border-radius:99px;padding:5px 13px 5px 6px;backdrop-filter:blur(10px);box-shadow:0 0 22px -6px rgba(53,230,255,.5)}
+.who .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#35e6ff,#ff3ea5);color:#04050b;
+  display:grid;place-items:center;font-weight:900;font-size:14px}
+.wt{display:flex;flex-direction:column;line-height:1.05;text-align:right}
+.wt b{font-size:12.5px;font-weight:900;color:#eaf6ff}
+.wt i{font-size:10px;font-style:normal;color:#7f93ab;font-weight:700}
+.coins{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  border-radius:99px;padding:6px 8px 6px 14px;backdrop-filter:blur(10px)}
+.cn{font-size:13px;font-weight:900;color:#ffe6a1;font-variant-numeric:tabular-nums}
+.plus{width:22px;height:22px;border-radius:50%;background:linear-gradient(140deg,#35e6ff,#2f7dff);color:#04050b;
+  font-weight:900;display:grid;place-items:center;font-size:14px;line-height:1}
+.hero{position:relative;margin:56px 14px 0;height:246px;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(53,230,255,.3);box-shadow:0 0 34px -10px rgba(53,230,255,.65),inset 0 0 40px rgba(0,0,0,.6)}
+.hero img.hb{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,13,.86) 0%,rgba(5,6,13,.28) 34%,rgba(5,6,13,.2) 62%,rgba(5,6,13,.92) 100%)}
+.hero .brand{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:150px;
+  filter:drop-shadow(0 0 18px rgba(53,230,255,.65))}
+.hero .kline{position:absolute;bottom:16px;right:16px;font-size:11.5px;font-weight:800;color:#bfe9ff;
+  text-shadow:0 0 12px rgba(53,230,255,.7)}
+.hero .king{position:absolute;bottom:-10px;left:-4px;height:150px;filter:drop-shadow(0 0 16px rgba(255,62,165,.5))}
+main{padding:0 14px}
+.cta{width:100%;margin-top:14px;height:60px;border-radius:18px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;background:linear-gradient(100deg,#35e6ff,#6a7dff 52%,#ff3ea5);color:#04050b;
+  box-shadow:0 0 26px -4px rgba(53,230,255,.75),0 10px 26px -10px rgba(255,62,165,.8)}
+.cta b{font-size:18px;font-weight:900}
+.cta i{font-size:11px;font-style:normal;font-weight:800;opacity:.78}
+.pills{display:flex;gap:10px;margin-top:10px}
+.pills button{flex:1;height:44px;border-radius:14px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(53,230,255,.3);font-size:12.5px;font-weight:800;color:#bfe9ff;backdrop-filter:blur(8px)}
+.h{display:flex;align-items:center;gap:10px;margin:20px 0 10px}
+.h h2{margin:0;font-size:16.5px;font-weight:900;color:#eaf6ff;text-shadow:0 0 14px rgba(53,230,255,.55)}
+.h span{margin-right:auto;font-size:11px;font-weight:800;color:#7f93ab}
+.feat{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;text-align:right;
+  background:linear-gradient(120deg,rgba(53,230,255,.13),rgba(255,62,165,.1));border:1px solid rgba(53,230,255,.32);
+  box-shadow:0 0 26px -12px rgba(53,230,255,.8)}
+.feat img{width:56px;height:56px;border-radius:15px;object-fit:cover;box-shadow:0 0 18px -6px rgba(53,230,255,.9)}
+.feat .ft{display:flex;flex-direction:column;gap:2px}
+.feat .ft b{font-size:14.5px;font-weight:900}
+.feat .ft i{font-size:11px;font-style:normal;color:#9fb4c9}
+.feat .go{margin-right:auto;background:linear-gradient(120deg,#35e6ff,#ff3ea5);color:#04050b;font-size:11.5px;
+  font-weight:900;border-radius:99px;padding:8px 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 10px 13px;
+  border-radius:19px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.card::after{content:'';position:absolute;inset:0;border-radius:19px;
+  background:radial-gradient(120px 70px at 50% 0%,rgba(53,230,255,.22),transparent 70%);pointer-events:none}
+.card img{width:62px;height:62px;border-radius:16px;object-fit:cover;box-shadow:0 0 20px -6px rgba(53,230,255,.85)}
+.card b{font-size:13px;font-weight:900}
+.card i{font-size:10.5px;font-style:normal;color:#8fa3b8}
+.arena{width:100%;margin-top:14px;display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;
+  background:linear-gradient(120deg,rgba(255,62,165,.16),rgba(53,230,255,.1));border:1px solid rgba(255,62,165,.34)}
+.arena img{width:42px;height:42px;border-radius:12px}
+.arena .at{display:flex;flex-direction:column;gap:1px;text-align:right}
+.arena .at b{font-size:13.5px;font-weight:900}
+.arena .at i{font-size:10.5px;font-style:normal;color:#a9bccd}
+.arena .play{margin-right:auto;width:32px;height:32px;border-radius:50%;background:linear-gradient(120deg,#35e6ff,#ff3ea5);
+  color:#04050b;display:grid;place-items:center;font-size:12px}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:30;height:78px;display:flex;align-items:center;padding:0 6px 10px;
+  background:rgba(8,10,20,.9);border-top:1px solid rgba(53,230,255,.22);backdrop-filter:blur(14px);
+  box-shadow:0 -14px 34px -18px rgba(53,230,255,.7)}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:4px}
+.tb img{width:27px;height:27px;object-fit:contain;opacity:.45;transition:.18s}
+.tb span{font-size:10px;font-weight:800;color:#7f93ab;transition:.18s}
+.tb.on img{opacity:1;transform:translateY(-2px) scale(1.1);filter:drop-shadow(0 0 9px rgba(53,230,255,.95))}
+.tb.on span{color:#35e6ff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:rgba(10,14,26,.96);
+  border:1px solid rgba(53,230,255,.5);color:#bfe9ff;font-size:12.5px;font-weight:800;padding:10px 18px;
+  border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+</style></head><body>
+<div class="app">
+<div class="scroll">
+<header class="top">
+  <button class="who"><span class="av">م</span><span class="wt"><b>ميدو</b><i>مستوى ٧</i></span></button>
+  <button class="coins"><span class="cn">104,688</span><span class="plus">+</span></button>
+</header>
+<section class="hero">
+  <img class="hb" src="../night/art/hero.webp" alt="">
+  <div class="veil"></div>
+  <img class="brand" src="../assets/logo-mark.webp" alt="اديني عقلك">
+  <img class="king" src="art/king.webp" alt="">
+  <div class="kline">ألعاب ذكاء… ومزاج… وأصحاب</div>
+</section>
+<main>
+<button class="cta"><b>العب الآن</b><i>خصم عشوائي في ١٠ ثواني</i></button>
+<div class="pills"><button>إنشاء غرفة</button><button>دخول بكود</button></div><div class="h"><h2>الفوازير</h2><span>كل يوم جديد</span></div>
+<button class="feat"><img src="../assets/ic-quiz.webp" alt=""><span class="ft"><b>الفوازير</b><i>٧ أسئلة… وشوف دماغك فين</i></span><span class="go">ابدأ</span></button><div class="h"><h2>ألعابنا</h2><span>٦ ألعاب</span></div><div class="grid"><button class="card"><img src="../assets/ic-arrows.webp" alt=""><b>فك السهام</b><i>ألغاز سريعة</i></button><button class="card"><img src="../assets/ic-auction.webp" alt=""><b>مزاد الكورة</b><i>مزاد مباشر</i></button><button class="card"><img src="../assets/ic-party.webp" alt=""><b>دماغك فين</b><i>معلومات عامة</i></button><button class="card"><img src="../assets/ic-wheel.webp" alt=""><b>يا تصيب يا تخيب</b><i>حظ</i></button><button class="card"><img src="../assets/ic-chest.webp" alt=""><b>كنوز العجوز</b><i>حظ</i></button><button class="card"><img src="../assets/ic-quiz.webp" alt=""><b>سخن عقلك</b><i>تحدي سريع</i></button></div><button class="arena"><img src="../assets/ic-arena.webp" alt=""><span class="at"><b>امسك نفسك</b><i>آخر واحد يقف ياخد الكل</i></span><span class="play">▶</span></button>
+</main>
+</div>
+<nav class="tabs">
+  <button class="tb on"><img src="../assets/tab-crown.webp" alt=""><span>الرئيسية</span></button>
+  <button class="tb"><img src="../assets/tab-friends.webp" alt=""><span>الأصدقاء</span></button>
+  <button class="tb"><img src="../assets/tab-trophy.webp" alt=""><span>البطولة</span></button>
+  <button class="tb"><img src="../assets/tab-gift.webp" alt=""><span>المكافآت</span></button>
+  <button class="tb"><img src="../assets/tab-shop.webp" alt=""><span>المتجر</span></button>
+</nav>
+</div>
+<script>
+document.querySelectorAll('.tb').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  var t=document.querySelector('.toast');
+  if(t){t.textContent='فاتح: '+b.querySelector('span').textContent;t.classList.add('on');
+    clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},1300);}
+});});
+</script>
+</body></html>

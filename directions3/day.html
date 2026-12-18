@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اديني عقلك — ساحة النهار</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.app{position:relative;width:100%;max-width:430px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:96px}
+.scroll::-webkit-scrollbar{display:none}
+
+body{background:#f3e7d2;color:#2b1c0f}
+.app{background:linear-gradient(180deg,#fdf8ee 0%,#f3e7d2 60%,#ecdcbe 100%)}
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px}
+.who{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.82);border:1px solid #e4d3b2;
+  border-radius:99px;padding:5px 13px 5px 6px;box-shadow:0 6px 16px rgba(120,80,20,.14)}
+.who .av{width:32px;height:32px;border-radius:50%;background:#c0392b;color:#fff;display:grid;place-items:center;
+  font-weight:900;font-size:14px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.wt{display:flex;flex-direction:column;line-height:1.05;text-align:right}
+.wt b{font-size:12.5px;font-weight:900}
+.wt i{font-size:10px;font-style:normal;color:#8a7458;font-weight:700}
+.coins{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#fff9e8,#f6e6bd);
+  border:1px solid #d9a441;border-radius:99px;padding:6px 8px 6px 14px;box-shadow:0 6px 16px rgba(120,80,20,.18)}
+.cn{font-size:13px;font-weight:900;color:#6b4a12;font-variant-numeric:tabular-nums}
+.plus{width:22px;height:22px;border-radius:50%;background:#c0392b;color:#fff;font-weight:900;display:grid;
+  place-items:center;font-size:14px;line-height:1}
+.hero{position:relative;height:300px;overflow:hidden;border-radius:0 0 30px 30px}
+.hero img.hb{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(253,248,238,.92) 0%,rgba(253,248,238,.35) 26%,rgba(253,248,238,0) 52%,rgba(243,231,210,.55) 88%,#f3e7d2 100%)}
+.hero .brand{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:154px;
+  filter:drop-shadow(0 6px 14px rgba(90,50,10,.35))}
+.hero .kline{position:absolute;top:196px;left:0;right:0;text-align:center;font-size:12px;font-weight:800;color:#6b533a}
+.hero .king{position:absolute;bottom:-6px;right:-6px;height:196px;filter:drop-shadow(0 10px 18px rgba(80,40,10,.35))}
+main{padding:0 16px}
+.cta{width:100%;margin:16px 0 0;height:64px;border-radius:20px;background:linear-gradient(180deg,#d34a37,#a52e22);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:0 12px 24px -6px rgba(150,40,25,.55),inset 0 1px 0 rgba(255,255,255,.28),0 0 0 2px #e6bf7e,0 0 0 4px #a8873f}
+.cta b{font-size:19px;font-weight:900;letter-spacing:.2px}
+.cta i{font-size:11px;font-style:normal;opacity:.9;font-weight:600}
+.pills{display:flex;gap:10px;margin-top:12px}
+.pills button{flex:1;height:46px;border-radius:15px;background:#fffdf8;border:1px solid #e0cfae;font-size:13px;
+  font-weight:800;color:#5d452a;box-shadow:0 4px 12px rgba(120,80,20,.1)}
+.h{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.h h2{margin:0;font-size:17px;font-weight:900;color:#2b1c0f}
+.h h2::before{content:'';display:inline-block;width:5px;height:16px;border-radius:3px;background:#c0392b;
+  margin-left:8px;vertical-align:-3px}
+.h span{margin-right:auto;font-size:11.5px;font-weight:700;color:#a08a6a}
+.feat{width:100%;display:flex;align-items:center;gap:12px;background:#fffdf8;border:1px solid #e6d6b6;
+  border-radius:18px;padding:12px;box-shadow:0 8px 20px -8px rgba(120,80,20,.3);text-align:right}
+.feat img{width:58px;height:58px;border-radius:14px;object-fit:cover}
+.feat .ft{display:flex;flex-direction:column;gap:2px}
+.feat .ft b{font-size:15px;font-weight:900}
+.feat .ft i{font-size:11.5px;font-style:normal;color:#8a7458}
+.feat .go{margin-right:auto;background:#c0392b;color:#fff;font-size:12px;font-weight:900;border-radius:99px;
+  padding:8px 16px}
+.rows{margin-top:2px;background:#fffdf8;border:1px solid #e6d6b6;border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 20px -8px rgba(120,80,20,.3)}
+.row{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid #f0e4cc;text-align:right}
+.row:last-child{border-bottom:0}
+.row img{width:46px;height:46px;border-radius:13px;object-fit:cover;box-shadow:0 3px 8px rgba(0,0,0,.14)}
+.row .rt{display:flex;flex-direction:column;gap:1px}
+.row .rt b{font-size:13.5px;font-weight:900}
+.row .rt i{font-size:11px;font-style:normal;color:#9a8464}
+.row .chev{margin-right:auto;color:#c9b38c;font-size:18px;font-weight:900}
+.arena{width:100%;margin-top:16px;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;
+  background:linear-gradient(180deg,#2f2013,#1d130a);color:#f6e3bf;box-shadow:0 12px 24px -10px rgba(60,30,10,.7)}
+.arena img{width:44px;height:44px;border-radius:12px}
+.arena .at{display:flex;flex-direction:column;gap:1px;text-align:right}
+.arena .at b{font-size:14px;font-weight:900}
+.arena .at i{font-size:11px;font-style:normal;opacity:.7}
+.arena .play{margin-right:auto;width:34px;height:34px;border-radius:50%;background:#e2a13c;color:#2b1c0f;
+  display:grid;place-items:center;font-size:13px}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:30;height:78px;display:flex;align-items:center;
+  padding:0 6px 10px;background:rgba(255,253,248,.97);border-top:1px solid #e6d6b6;
+  box-shadow:0 -8px 24px rgba(120,80,20,.12);backdrop-filter:blur(8px)}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:4px}
+.tb img{width:27px;height:27px;object-fit:contain;opacity:.55;transition:.18s}
+.tb span{font-size:10px;font-weight:800;color:#a08a6a;transition:.18s}
+.tb.on img{opacity:1;transform:translateY(-2px) scale(1.1)}
+.tb.on span{color:#c0392b}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:#2b1c0f;color:#fdf3dd;
+  font-size:12.5px;font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+</style></head><body>
+<div class="app">
+<div class="scroll">
+<header class="top">
+  <button class="who"><span class="av">م</span><span class="wt"><b>ميدو</b><i>مستوى ٧</i></span></button>
+  <button class="coins"><span class="cn">104,688</span><span class="plus">+</span></button>
+</header>
+<section class="hero">
+  <img class="hb" src="../arena/art/hero.webp" alt="">
+  <div class="veil"></div>
+  <img class="brand" src="../assets/logo-mark.webp" alt="اديني عقلك">
+  <img class="king" src="art/king.webp" alt="">
+  <div class="kline">ألعاب ذكاء… ومزاج… وأصحاب</div>
+</section>
+<main>
+<button class="cta"><b>العب الآن</b><i>خصم عشوائي في ١٠ ثواني</i></button>
+<div class="pills"><button>إنشاء غرفة</button><button>دخول بكود</button></div><div class="h"><h2>الفوازير</h2><span>كل يوم جديد</span></div>
+<button class="feat"><img src="../assets/ic-quiz.webp" alt=""><span class="ft"><b>الفوازير</b><i>٧ أسئلة… وشوف دماغك فين</i></span><span class="go">ابدأ</span></button><div class="h"><h2>ألعابنا</h2><span>٦ ألعاب</span></div><div class="rows"><button class="row"><img src="../assets/ic-arrows.webp" alt=""><span class="rt"><b>فك السهام</b><i>ألغاز سريعة</i></span><span class="chev">‹</span></button><button class="row"><img src="../assets/ic-auction.webp" alt=""><span class="rt"><b>مزاد الكورة</b><i>مزاد مباشر</i></span><span class="chev">‹</span></button><button class="row"><img src="../assets/ic-party.webp" alt=""><span class="rt"><b>دماغك فين</b><i>معلومات عامة</i></span><span class="chev">‹</span></button><button class="row"><img src="../assets/ic-wheel.webp" alt=""><span class="rt"><b>يا تصيب يا تخيب</b><i>حظ</i></span><span class="chev">‹</span></button><button class="row"><img src="../assets/ic-chest.webp" alt=""><span class="rt"><b>كنوز العجوز</b><i>حظ</i></span><span class="chev">‹</span></button><button class="row"><img src="../assets/ic-quiz.webp" alt=""><span class="rt"><b>سخن عقلك</b><i>تحدي سريع</i></span><span class="chev">‹</span></button></div><button class="arena"><img src="../assets/ic-arena.webp" alt=""><span class="at"><b>امسك نفسك</b><i>آخر واحد يقف ياخد الكل</i></span><span class="play">▶</span></button>
+</main>
+</div>
+<nav class="tabs">
+  <button class="tb on"><img src="../assets/tab-crown.webp" alt=""><span>الرئيسية</span></button>
+  <button class="tb"><img src="../assets/tab-friends.webp" alt=""><span>الأصدقاء</span></button>
+  <button class="tb"><img src="../assets/tab-trophy.webp" alt=""><span>البطولة</span></button>
+  <button class="tb"><img src="../assets/tab-gift.webp" alt=""><span>المكافآت</span></button>
+  <button class="tb"><img src="../assets/tab-shop.webp" alt=""><span>المتجر</span></button>
+</nav>
+</div>
+<script>
+document.querySelectorAll('.tb').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  var t=document.querySelector('.toast');
+  if(t){t.textContent='فاتح: '+b.querySelector('span').textContent;t.classList.add('on');
+    clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},1300);}
+});});
+</script>
+</body></html>
