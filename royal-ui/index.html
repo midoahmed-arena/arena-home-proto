@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هوية القصر · اديني عقلك</title>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:100 1000;font-display:swap;src:url(./fonts/cairo-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:100 1000;font-display:swap;src:url(./fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/lalezar-ar.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url(./fonts/lalezar-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* ===== البالِت ===== */
+  --ink-900:#0f0704;   /* أغمق خلفية */
+  --ink-800:#1b0f07;   /* جلد غامق */
+  --ink-700:#241206;
+  --ink-600:#2a1608;   /* جلد */
+  --ink-500:#3a2412;   /* بني خشب */
+  --wood-500:#5a3a1c;  /* خشب فاتح */
+  --wine-800:#2e0a0c;
+  --wine-700:#3d0f12;
+  --wine-600:#4f1418;  /* نبيتي */
+  --wine-500:#6a1c20;
+  --gold-100:#ffe9b8;  /* دهبي فاتح */
+  --gold-200:#f7e0a6;
+  --gold-300:#f0cf80;
+  --gold-400:#e2bb68;
+  --gold-500:#d9ac47;  /* دهبي أساسي */
+  --gold-600:#c99b3f;
+  --gold-700:#a87a22;
+  --gold-800:#8a5f16;  /* دهبي غامق */
+  --gold-900:#4a3007;  /* ظل الدهبي */
+  --cream:#fff6e0;     /* نص أساسي */
+  --cream-dim:#e8d3ad;
+  --muted:#c9a877;     /* نص ثانوي */
+  --danger:#d9482f;    /* أحمر تحذير */
+  --danger-dk:#8f2a1a;
+
+  /* ===== الحواف ===== */
+  --r-tile:20px;
+  --r-plaque:22px;
+  --r-btn:18px;
+  --r-chip:999px;
+  --r-sheet:26px;
+  --r-input:999px;
+
+  /* ===== المسافات ===== */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-7:32px;
+
+  /* ===== الظلال التلاتية ===== */
+  --sh-tile:0 6px 0 #0b0502, 0 12px 20px #0008, inset 0 2px 0 #ffe9b833;
+  --sh-tile-press:0 2px 0 #0b0502, 0 5px 10px #0009, inset 0 2px 0 #ffe9b822;
+  --sh-btn:0 5px 0 var(--gold-800), 0 12px 20px #0008, inset 0 2px 0 #fff9;
+  --sh-btn-press:0 2px 0 var(--gold-800), 0 4px 8px #0009, inset 0 2px 0 #fff9;
+  --sh-plaque:0 12px 30px #0009, inset 0 1px 0 #ffe9b81f;
+  --sh-sheet:0 -12px 40px #000c, 0 0 0 1px #ffe9b81a;
+  --hair:1.5px solid var(--gold-700);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0a0503;color:var(--cream)}
+body{font-family:'Cairo','Noto Sans Arabic',Tahoma,system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:393px;margin:0 auto;padding:0 0 40px;background:
+  radial-gradient(700px 420px at 85% -6%,#8a5f1633,transparent 70%),
+  radial-gradient(600px 380px at -10% 100%,#4f141833,transparent 70%),
+  linear-gradient(180deg,#1b0f07,#150a05 55%,#0f0704);
+  min-height:100vh;box-shadow:0 0 0 1px #ffe9b814}
+h1,h2,h3,h4{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;margin:0;color:var(--gold-100);letter-spacing:0}
+h1{font-size:34px;line-height:1.15}
+h2{font-size:26px;line-height:1.2}
+h3{font-size:20px;line-height:1.25}
+h4{font-size:17px;line-height:1.3;color:var(--gold-300)}
+
+.ic{width:26px;height:26px;display:block;stroke:var(--gold-300);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.gold{stroke:#3a2000}
+.ic.sm{width:20px;height:20px}
+.ic.on{stroke:var(--gold-100)}
+
+/* ===== رأس الصفحة ===== */
+.hero{padding:22px 16px 16px;text-align:center;position:relative}
+.hero .crown{font-size:30px;line-height:1;filter:drop-shadow(0 3px 6px #000)}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.hero::after{content:"";display:block;height:1.5px;margin:16px auto 0;width:60%;
+  background:linear-gradient(90deg,transparent,var(--gold-700),transparent)}
+
+/* ===== عنوان قسم ===== */
+.sec{padding:6px 16px 2px;margin-top:18px}
+.sec>h2{display:flex;align-items:center;gap:8px;font-size:22px}
+.sec>h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-500);box-shadow:0 0 8px #d9ac47aa}
+.sec>.sub{color:var(--muted);font-size:12.5px;margin:2px 0 0}
+
+/* ===== بطاقة عرض مكوّن ===== */
+.demo{margin:12px 16px 0;padding:14px;border-radius:var(--r-plaque);
+  background:linear-gradient(180deg,#241206,#1b0f07);
+  border:1.5px solid #a87a2266;box-shadow:var(--sh-plaque)}
+.demo>.lbl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.demo>.lbl b{font-family:'Lalezar';font-weight:400;font-size:17px;color:var(--gold-300)}
+.demo>.lbl code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--muted);direction:ltr;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:10px}
+.note{color:var(--muted);font-size:11.5px;margin:10px 0 0;line-height:1.5}
+
+/* ===== ١ البلاطة ===== */
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;
+  width:98px;padding:12px 6px 10px;border-radius:var(--r-tile);
+  background:linear-gradient(180deg,#4a2c14,#2a1608 55%,#1b0f07);
+  border:1.5px solid var(--gold-700);box-shadow:var(--sh-tile);color:var(--cream);text-align:center}
+.tile::before{content:"";position:absolute;inset:5px;border-radius:15px;border:1px solid #ffe9b82e;pointer-events:none}
+.tile .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:25px;
+  background:radial-gradient(circle at 50% 30%,#5a3a1c,#241206 75%);border:1px solid #ffe9b82e}
+.tile .nm{font-family:'Lalezar';font-size:15.5px;color:var(--gold-100);line-height:1.2}
+.tile .mt{font-size:10.5px;color:var(--muted)}
+.tile.press{transform:translateY(4px);box-shadow:var(--sh-tile-press)}
+.tile.off{opacity:.42;filter:grayscale(.7);box-shadow:0 3px 0 #0b0502}
+
+/* ===== ٢ اللوحة ===== */
+.plaque{padding:14px;border-radius:var(--r-plaque);
+  background:linear-gradient(180deg,#2f1a0a,#1d1007 70%,#170c05);
+  border:1.5px solid var(--gold-700);box-shadow:var(--sh-plaque);position:relative}
+.plaque::before{content:"";position:absolute;inset:5px;border-radius:18px;border:1px solid #ffe9b81f;pointer-events:none}
+.plaque .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.plaque .ph h4{font-size:18px}
+.plaque p{margin:0;color:var(--cream-dim);font-size:13px}
+
+/* ===== ٣ الأزرار ===== */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;
+  font-family:'Cairo';font-size:17px;font-weight:800;border-radius:var(--r-btn);cursor:pointer;
+  border:1.5px solid var(--gold-800);padding:10px 16px;margin:0}
+.btn.pri{background:linear-gradient(180deg,#ffe9b8,#f0cf80 45%,#c99b3f);color:#3a2000;
+  text-shadow:0 1px 0 #fff6;box-shadow:var(--sh-btn)}
+.btn.pri.press{transform:translateY(3px);box-shadow:var(--sh-btn-press)}
+.btn.sec{background:linear-gradient(180deg,#3a2412,#241206);color:var(--gold-300);
+  border-color:var(--gold-700);box-shadow:0 5px 0 #0b0502,0 12px 20px #0007,inset 0 2px 0 #ffe9b81f}
+.btn.sec.press{transform:translateY(3px);box-shadow:0 2px 0 #0b0502,0 5px 10px #0008,inset 0 2px 0 #ffe9b812}
+.btn.warn{background:linear-gradient(180deg,#e86a4f,#b8361f);color:#fff6e0;border-color:#8f2a1a;
+  text-shadow:0 1px 0 #7a2414;box-shadow:0 5px 0 #7a2414,0 12px 20px #0008,inset 0 2px 0 #ffffff40}
+.btn.off{opacity:.4;filter:saturate(.4);box-shadow:none;pointer-events:none}
+.btn.sm{min-height:42px;font-size:15px;border-radius:14px}
+
+/* ===== ٤ الشيت ===== */
+.sheet{border-radius:var(--r-sheet) var(--r-sheet) 0 0;background:linear-gradient(180deg,#2a1608,#170c05);
+  border:1.5px solid var(--gold-700);border-bottom:0;box-shadow:var(--sh-sheet);overflow:hidden}
+.sheet .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;
+  border-bottom:1px solid #ffe9b81f;background:linear-gradient(180deg,#3a2412,#241206)}
+.sheet .sh h3{font-size:21px}
+.sheet .x{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(180deg,#3a2412,#241206);border:1.5px solid var(--gold-700);color:var(--gold-300)}
+.sheet .sb{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.sheet .grab{width:44px;height:4px;border-radius:2px;background:#a87a2288;margin:8px auto 0}
+
+/* ===== ٥ الهيدر العلوي ===== */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+  border-radius:16px;background:linear-gradient(180deg,#2a1608cc,#170c05cc);
+  border:1px solid #a87a2255;box-shadow:0 8px 18px #0007}
+.hdr .t{font-family:'Lalezar';font-size:19px;color:var(--gold-100)}
+.hdr .back{font-size:13px;font-weight:700;color:var(--gold-300);display:flex;align-items:center;gap:4px}
+
+/* ===== ٦ الشيبس ===== */
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--r-chip);
+  font-size:12.5px;font-weight:700;background:#1b0f07;color:var(--gold-300);border:1px solid #a87a2288}
+.chip.on{background:linear-gradient(180deg,#f0cf80,#c99b3f);color:#3a2000;border-color:#8a5f16;
+  box-shadow:0 3px 0 #8a5f16,inset 0 1px 0 #fff8}
+.chip.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#35e0a1;box-shadow:0 0 6px #35e0a1}
+.chip.dot.off::before{background:#8a6b4a;box-shadow:none}
+
+/* ===== ٧ البار السفلي ===== */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px 10px;
+  background:linear-gradient(180deg,#241206,#120a05);border-top:1.5px solid var(--gold-700);
+  box-shadow:0 -8px 24px #000a}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:14px;
+  font-size:11px;font-weight:700;color:var(--muted)}
+.tab .i{font-size:19px;line-height:1}
+.tab.on{color:var(--gold-100);background:linear-gradient(180deg,#3a2412,#241206);
+  box-shadow:inset 0 0 0 1px #a87a2266,0 0 14px #d9ac4733}
+
+/* ===== ٨ بطاقة اللاعب ===== */
+.pcard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-plaque);
+  background:linear-gradient(180deg,#2f1a0a,#1b0f07);border:1.5px solid #a87a2288;box-shadow:var(--sh-plaque)}
+.pcard .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex:none;
+  background:radial-gradient(circle at 50% 30%,#5a3a1c,#241206);border:2px solid var(--gold-500);
+  box-shadow:0 0 0 2px #0b0502,0 0 12px #d9ac4744}
+.pcard .nm{font-family:'Lalezar';font-size:18px;color:var(--gold-100);line-height:1.2}
+.pcard .lv{font-size:11.5px;color:var(--muted)}
+.pcard .badge{margin-inline-start:auto;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--gold-300);
+  background:#170c05;border:1px solid #a87a2288;border-radius:var(--r-chip);padding:4px 10px}
+
+/* ===== ٩ حقول ===== */
+.inp{width:100%;height:52px;padding:0 18px;border-radius:var(--r-input);font-family:'Cairo';font-size:16px;
+  color:var(--cream);background:#170c05;border:2px solid #a87a22aa;outline:none}
+.inp::placeholder{color:#9c7b56}
+.inp:focus{border-color:var(--gold-300);box-shadow:0 0 0 4px #d9ac4733}
+
+/* ===== ١٠ عملة + تقدم ===== */
+.coin{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:var(--r-chip);
+  font-weight:800;font-size:14px;color:#3a2000;background:linear-gradient(180deg,#ffe9b8,#e2bb68);
+  border:1.5px solid #8a5f16;box-shadow:0 3px 0 #8a5f16,inset 0 1px 0 #fff8}
+.bar{height:14px;border-radius:999px;background:#170c05;border:1.5px solid #a87a22aa;overflow:hidden}
+.bar>i{display:block;height:100%;width:62%;border-radius:999px;
+  background:linear-gradient(180deg,#ffe9b8,#d9ac47 60%,#a87a22);box-shadow:0 0 10px #d9ac4766}
+
+/* ===== البالِت ===== */
+.sw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#170c05;border:1px solid #a87a2244}
+.sw .box{width:38px;height:38px;border-radius:10px;flex:none;border:1px solid #ffffff22}
+.sw .nm{font-size:13px;font-weight:700;color:var(--cream)}
+.sw .hx{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);direction:ltr}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ===== الخطوط ===== */
+.type{border-bottom:1px dashed #a87a2244;padding:8px 0}
+.type:last-child{border-bottom:0}
+.type .meta{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--muted);direction:ltr;text-align:left;margin-top:2px}
+.t-display{font-family:'Lalezar';font-size:34px;color:var(--gold-100);line-height:1.1}
+.t-h1{font-family:'Lalezar';font-size:26px;color:var(--gold-100)}
+.t-h2{font-family:'Lalezar';font-size:20px;color:var(--gold-300)}
+.t-body{font-size:17px;color:var(--cream)}
+.t-sm{font-size:15px;color:var(--cream-dim)}
+.t-lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.t-num{font-size:22px;font-weight:800;color:var(--gold-100);font-variant-numeric:tabular-nums}
+
+/* ===== المسافات ===== */
+.sp{display:flex;align-items:center;gap:10px;margin:6px 0}
+.sp .b{height:14px;border-radius:4px;background:linear-gradient(180deg,#5a3a1c,#3a2412);border:1px solid #a87a2266}
+.sp .n{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);direction:ltr}
+.radii{display:flex;gap:10px;flex-wrap:wrap}
+.radii div{width:64px;height:64px;background:linear-gradient(180deg,#3a2412,#1b0f07);border:1.5px solid var(--gold-700);
+  display:grid;place-items:center;font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--muted);direction:ltr}
+.foot{margin:26px 16px 0;padding:14px;border-radius:var(--r-plaque);border:1px dashed #a87a2266;color:var(--muted);font-size:12px;line-height:1.7}
+.foot b{color:var(--gold-300);font-family:'Lalezar';font-weight:400;font-size:16px;display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 3v13"/><path d="M12 16l-4-4M12 16l4-4"/><path d="M5 21h14"/><circle cx="12" cy="6" r="0.6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.6 10.2c0-1.3 1.1-2 2.4-2s2.4.7 2.4 1.8-1 1.6-2.4 1.9-2.4.8-2.4 1.9 1.1 1.8 2.4 1.8 2.4-.7 2.4-2"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M4.5 18L3 8l5 3.5L12 5l4 6.5L21 8l-1.5 10z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 9h14l-1.2 11H6.2z"/><path d="M9 9V7a3 3 0 016 0v2"/></symbol>
+<symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5"/><path d="M16 7.2a2.6 2.6 0 010 4.6"/><path d="M17.5 14.8c2 .5 3 1.8 3 4.2"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 5.5H5.5A2.5 2.5 0 008 10"/><path d="M16 5.5h2.5A2.5 2.5 0 0116 10"/><path d="M12 13v4M9 20h6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 5h2l2 10h9l2-7H7"/><circle cx="9.5" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+</defs></svg>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="crown"><svg class="ic" style="width:34px;height:34px"><use href="#i-crown"/></svg></div>
+    <h1>هوية القصر</h1>
+    <p>اديني عقلك · نسخة ١ · للموافقة قبل التطبيق على الشاشات</p>
+  </div>
+
+  <!-- ================= البالِت ================= -->
+  <div class="sec">
+    <h2>البالِت</h2>
+    <p class="sub">نبيتي وبني جلد ودهبي وكريمي. ممنوع: البنفسجي والأزرق.</p>
+  </div>
+
+  <div class="demo">
+    <div class="lbl"><b>الجُمل الداكنة</b><code>ink / wood / wine</code></div>
+    <div class="grid2">
+      <div class="sw"><span class="box" style="background:#0f0704"></span><span><span class="nm">خلفية عميقة</span><br><span class="hx">#0F0704</span></span></div>
+      <div class="sw"><span class="box" style="background:#1b0f07"></span><span><span class="nm">جلد غامق</span><br><span class="hx">#1B0F07</span></span></div>
+      <div class="sw"><span class="box" style="background:#2a1608"></span><span><span class="nm">جلد</span><br><span class="hx">#2A1608</span></span></div>
+      <div class="sw"><span class="box" style="background:#3a2412"></span><span><span class="nm">بني خشب</span><br><span class="hx">#3A2412</span></span></div>
+      <div class="sw"><span class="box" style="background:#5a3a1c"></span><span><span class="nm">خشب فاتح</span><br><span class="hx">#5A3A1C</span></span></div>
+      <div class="sw"><span class="box" style="background:#4f1418"></span><span><span class="nm">نبيتي</span><br><span class="hx">#4F1418</span></span></div>
+      <div class="sw"><span class="box" style="background:#3d0f12"></span><span><span class="nm">نبيتي غامق</span><br><span class="hx">#3D0F12</span></span></div>
+      <div class="sw"><span class="box" style="background:#6a1c20"></span><span><span class="nm">نبيتي فاتح</span><br><span class="hx">#6A1C20</span></span></div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="lbl"><b>الدهبي · ٤ درجات</b><code>gold 100 / 300 / 500 / 800</code></div>
+    <div class="grid2">
+      <div class="sw"><span class="box" style="background:#ffe9b8"></span><span><span class="nm">دهبي فاتح</span><br><span class="hx">#FFE9B8</span></span></div>
+      <div class="sw"><span class="box" style="background:#f0cf80"></span><span><span class="nm">دهبي لامع</span><br><span class="hx">#F0CF80</span></span></div>
+      <div class="sw"><span class="box" style="background:#d9ac47"></span><span><span class="nm">دهبي أساسي</span><br><span class="hx">#D9AC47</span></span></div>
+      <div class="sw"><span class="box" style="background:#a87a22"></span><span><span class="nm">دهبي غامق</span><br><span class="hx">#A87A22</span></span></div>
+      <div class="sw"><span class="box" style="background:#8a5f16"></span><span><span class="nm">حد دهبي</span><br><span class="hx">#8A5F16</span></span></div>
+      <div class="sw"><span class="box" style="background:#4a3007"></span><span><span class="nm">ظل الدهبي</span><br><span class="hx">#4A3007</span></span></div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="lbl"><b>النص والتحذير</b><code>text</code></div>
+    <div class="grid2">
+      <div class="sw"><span class="box" style="background:#fff6e0"></span><span><span class="nm">كريمي (نص)</span><br><span class="hx">#FFF6E0</span></span></div>
+      <div class="sw"><span class="box" style="background:#e8d3ad"></span><span><span class="nm">كريمي باهت</span><br><span class="hx">#E8D3AD</span></span></div>
+      <div class="sw"><span class="box" style="background:#c9a877"></span><span><span class="nm">نص ثانوي</span><br><span class="hx">#C9A877</span></span></div>
+      <div class="sw"><span class="box" style="background:#d9482f"></span><span><span class="nm">أحمر تحذير</span><br><span class="hx">#D9482F</span></span></div>
+    </div>
+  </div>
+
+  <!-- ================= الخطوط ================= -->
+  <div class="sec">
+    <h2>الخطوط والمقاسات</h2>
+    <p class="sub">Lalezar للعناوين · Cairo للنص · أرقام Cairo Bold</p>
+  </div>
+  <div class="demo">
+    <div class="type"><div class="t-display">غرفة الأصحاب</div><div class="meta">Lalezar · 34 · display</div></div>
+    <div class="type"><div class="t-h1">اختر لعبتك</div><div class="meta">Lalezar · 26 · h1</div></div>
+    <div class="type"><div class="t-h2">أسئلة وألعاب مع الشلة</div><div class="meta">Lalezar · 20 · h2</div></div>
+    <div class="type"><div class="t-body">ابدأ مباراة سريعة أو ادخل بكود الغرفة.</div><div class="meta">Cairo 400 · 17 · body</div></div>
+    <div class="type"><div class="t-sm">الكوينز بتتضاف لحسابك بعد المباراة.</div><div class="meta">Cairo 400 · 15 · small</div></div>
+    <div class="type"><div class="t-lbl">رقم الغرفة</div><div class="meta">Cairo 700 · 13 · label</div></div>
+    <div class="type"><div class="t-num">١٢٬٤٥٠</div><div class="meta">Cairo 800 · 22 · number (tabular)</div></div>
+  </div>
+
+  <!-- ================= المكوّنات ================= -->
+  <div class="sec">
+    <h2>المكوّنات</h2>
+    <p class="sub">كل مكوّن بحالاته: عادي · مضغوط · مقفول</p>
+  </div>
+
+  <!-- البلاطة -->
+  <div class="demo">
+    <div class="lbl"><b>١ · البلاطة (لعبة)</b><code>tile · r20 · gold 1.5 · 3D 6px</code></div>
+    <div class="row">
+      <div class="tile"><div class="ico"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="nm">فك السهام</div><div class="mt">٢٠ سؤال</div></div>
+      <div class="tile press"><div class="ico"><svg class="ic"><use href="#i-arrow"/></svg></div><div class="nm">مضغوط</div><div class="mt">تحت لتحت</div></div>
+      <div class="tile off"><div class="ico"><svg class="ic"><use href="#i-lock"/></svg></div><div class="nm">مقفول</div><div class="mt">مش متاح</div></div>
+    </div>
+    <p class="note">الخلفية خشب غامق، حد دهبي رفيع، خط دهبي داخلي، ظل تلاتي 6px بلون #0B0502. المضغوط ينزل 4px ويقل الظل لـ2px. المقفول شفاف ٤٢٪ ومن غير ظل.</p>
+  </div>
+
+  <!-- اللوحة -->
+  <div class="demo">
+    <div class="lbl"><b>٢ · اللوحة (plaque)</b><code>plaque · r22 · gold hairline</code></div>
+    <div class="plaque">
+      <div class="ph"><h4>غرفتك جاهزة</h4><span class="chip">٤ لاعبين</span></div>
+      <p>الكود ٤٨٢١ · المباراة بتبدأ لما الكل يدخل.</p>
+    </div>
+    <p class="note">كل صندوق محتوى في التطبيق لوحة: جلد غامق، حد دهبي ١.٥px، خط دهبي داخلي خفيف، وظل ناعم.</p>
+  </div>
+
+  <!-- الأزرار -->
+  <div class="demo">
+    <div class="lbl"><b>٣ · الأزرار</b><code>btn · r18 · primary / secondary / danger</code></div>
+    <div class="stack">
+      <button class="btn pri">الزرار الأساسي · دهبي</button>
+      <button class="btn pri press">مضغوط</button>
+      <button class="btn sec">الزرار الثانوي · بني بحد دهبي</button>
+      <button class="btn warn">حذف الصديق</button>
+      <button class="btn pri off">مقفول</button>
+    </div>
+    <p class="note">الأساسي دهبي بتدرّج فاتح→غامق ونص بني #3A2000 وظل 5px. الثانوي بني غامق بحد دهبي ونص دهبي. التحذير أحمر طوبي. المضغوط ينزل 3px ويقل الظل لـ2px.</p>
+  </div>
+
+  <!-- الشيت -->
+  <div class="demo">
+    <div class="lbl"><b>٤ · الشيت / المودال</b><code>sheet · r26 top · gold border</code></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="sh"><h3>الأصدقاء</h3><span class="x"><svg class="ic sm"><use href="#i-x"/></svg></span></div>
+      <div class="sb">
+        <input class="inp" placeholder="رقم الصديق أو ID">
+        <button class="btn pri">إضافة صديق</button>
+        <button class="btn sec sm">دعوة للعب</button>
+      </div>
+    </div>
+    <p class="note">الشيت بيطلع من تحت: راس بحد دهبي سفلي، عنوان Lalezar، زرار قفل دائري، والمحتوى على الجلد.</p>
+  </div>
+
+  <!-- الهيدر -->
+  <div class="demo">
+    <div class="lbl"><b>٥ · الهيدر العلوي</b><code>header · r16 · gold hairline</code></div>
+    <div class="hdr"><span class="back"><svg class="ic sm" style="transform:scaleX(-1)"><use href="#i-back"/></svg> رجوع</span><span class="t">البطولة الأسبوعية</span><span class="chip">الجولة ٣</span></div>
+    <p class="note">هيدر ثابت أعلى كل شاشة جوه اللعبة: عنوان Lalezar في النص، رجوع على اليمين، شيبس حالة على الشمال.</p>
+  </div>
+
+  <!-- الشيبس -->
+  <div class="demo">
+    <div class="lbl"><b>٦ · الشيبس</b><code>chip · pill · 30px</code></div>
+    <div class="row">
+      <span class="chip">عادي</span>
+      <span class="chip on">نشط</span>
+      <span class="chip dot">متصل</span>
+      <span class="chip dot off">غير متصل</span>
+    </div>
+  </div>
+
+  <!-- البار السفلي -->
+  <div class="demo">
+    <div class="lbl"><b>٧ · البار السفلي</b><code>tabs · 4 · gold top rule</code></div>
+    <div class="tabs">
+      <span class="tab on"><span class="i"><svg class="ic sm"><use href="#i-bag"/></svg></span>الحقيبة</span>
+      <span class="tab"><span class="i"><svg class="ic sm"><use href="#i-friends"/></svg></span>الأصدقاء</span>
+      <span class="tab"><span class="i"><svg class="ic sm"><use href="#i-trophy"/></svg></span>البطولة</span>
+      <span class="tab"><span class="i"><svg class="ic sm"><use href="#i-cart"/></svg></span>المتجر</span>
+    </div>
+    <p class="note">بار جلد غامق بخط دهبي فوقه. التاب النشط بلاطة صغيرة بحد دهبي وتوهّج خفيف.</p>
+  </div>
+
+  <!-- بطاقة اللاعب -->
+  <div class="demo">
+    <div class="lbl"><b>٨ · بطاقة اللاعب</b><code>player card · r22</code></div>
+    <div class="pcard">
+      <span class="av"><svg class="ic"><use href="#i-crown"/></svg></span>
+      <span><span class="nm">ميدو</span><br><span class="lv">مستوى ١٢ · ١٢٬٤٥٠ كوين</span></span>
+      <span class="badge"><svg class="ic sm" style="width:14px;height:14px"><use href="#i-crown"/></svg> ADMIN</span>
+    </div>
+    <p class="note">الصورة في حلقة دهبية، الاسم Lalezar، المستوى والنص بكريمي باهت، والبادج على الشمال.</p>
+  </div>
+
+  <!-- حقول -->
+  <div class="demo">
+    <div class="lbl"><b>٩ · حقل إدخال</b><code>input · pill · gold focus</code></div>
+    <input class="inp" placeholder="اكتب كود الغرفة">
+    <p class="note">خلفية غامقة، حد دهبي، وعند التركيز حد دهبي فاتح + هالة خفيفة.</p>
+  </div>
+
+  <!-- عملة وتقدم -->
+  <div class="demo">
+    <div class="lbl"><b>١٠ · عملة وشريط تقدم</b><code>coin · progress</code></div>
+    <div class="row" style="margin-bottom:10px"><span class="coin"><svg class="ic sm gold"><use href="#i-coin"/></svg> ١٢٬٤٥٠</span><span class="chip">+ ٥٠</span></div>
+    <div class="bar"><i></i></div>
+    <p class="note">العملة دهبية بنص بني وظل تلاتي. شريط التقدم دهبي على خلفية غامقة.</p>
+  </div>
+
+  <!-- المسافات -->
+  <div class="sec">
+    <h2>المسافات والحواف</h2>
+    <p class="sub">مقياس واحد لكل الشاشات</p>
+  </div>
+  <div class="demo">
+    <div class="lbl"><b>مسافات</b><code>4 · 8 · 12 · 16 · 20 · 24 · 32</code></div>
+    <div class="sp"><span class="b" style="width:4px"></span><span class="n">4</span></div>
+    <div class="sp"><span class="b" style="width:8px"></span><span class="n">8</span></div>
+    <div class="sp"><span class="b" style="width:12px"></span><span class="n">12</span></div>
+    <div class="sp"><span class="b" style="width:16px"></span><span class="n">16</span></div>
+    <div class="sp"><span class="b" style="width:20px"></span><span class="n">20</span></div>
+    <div class="sp"><span class="b" style="width:24px"></span><span class="n">24</span></div>
+    <div class="sp"><span class="b" style="width:32px"></span><span class="n">32</span></div>
+  </div>
+  <div class="demo">
+    <div class="lbl"><b>حواف</b><code>tile 20 · plaque 22 · btn 18 · chip pill · sheet 26</code></div>
+    <div class="radii">
+      <div style="border-radius:20px">20</div>
+      <div style="border-radius:22px">22</div>
+      <div style="border-radius:18px">18</div>
+      <div style="border-radius:999px">999</div>
+      <div style="border-radius:26px 26px 0 0">26</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>القاعدة</b>
+    لون واحد لكل التطبيق: نبيتي/بني جلد + دهبي + كريمي. أي تمييز بين قسم وقسم يكون بدرجة دهبي أو نبيتي مختلفة، مش بلون جديد. الألعاب بتحتفظ بأرتاتها ومشاهدها زي ما هي، اللي بيتغير الخلفية والإطار والهيدر والأزرار والخطوط والظل التلاتي.
+  </div>
+
+</div>
+</body>
+</html>
