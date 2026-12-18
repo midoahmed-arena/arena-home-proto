@@ -425,6 +425,7 @@ function sceneDevil(t){
 /* ============ KING ============ */
 const conf=[...Array(80)].map(()=>({x:R(),y:R(),s:4+R()*8,sp:0.16+R()*0.30,ph:R()*6.28,sw:14+R()*40,rot:R()*6.28,vr:(R()-.5)*4,c:R()<0.6?'255,214,120':'255,246,220'}));
 const STOP=3050;
+const kc=document.createElement('canvas'),kctx=kc.getContext('2d');
 function sceneKing(t){
   bgTransform(1.0+t/DUR*0.05,-3*t/DUR);
   drawBgImage();
@@ -467,57 +468,73 @@ function sceneKing(t){
     }
     g.globalCompositeOperation='source-over';
   }
-  // burst the moment it stops
-  const boom=1-seg(t,STOP,STOP+900);
-  if(t>=STOP-30&&boom>0.01){
+  // burst the moment it stops: it rises, covers the changeover, then clears
+  const bIn=seg(t,3050,3470), bOut=1-seg(t,3760,4420);
+  const cover=Math.min(bIn,bOut);
+  if(cover>0.005){
     g.globalCompositeOperation='lighter';
-    const bx=carX,by=carY+carH*0.10;
-    g.fillStyle=radial(bx,by,0,W*0.70,[[0,'rgba(255,252,235,'+(0.42*boom)+')'],[0.34,'rgba(255,208,115,'+(0.26*boom)+')'],[1,'rgba(255,180,60,0)']]);
+    const bx=W*0.5, by=H*0.46;
+    g.fillStyle=radial(bx,by,0,W*1.05,[[0,'rgba(255,252,240,'+(0.95*cover)+')'],[0.42,'rgba(255,214,130,'+(0.72*cover)+')'],[1,'rgba(255,180,60,0)']]);
     g.fillRect(0,0,W,H);
-    const rr=(1-boom)*W*0.95;
-    g.strokeStyle='rgba(255,238,180,'+(0.38*boom)+')';g.lineWidth=9*boom+1;
+    const rr=(1-cover)*W*1.1;
+    g.strokeStyle='rgba(255,238,180,'+(0.45*cover)+')';g.lineWidth=10*cover+1;
     g.beginPath();g.arc(bx,by,rr,0,6.283);g.stroke();
-    g.strokeStyle='rgba(255,246,215,'+(0.35*boom)+')';g.lineWidth=5*boom+1;
-    g.beginPath();g.arc(bx,by,rr*0.62,0,6.283);g.stroke();
     g.globalCompositeOperation='source-over';
+    g.fillStyle='rgba(255,248,226,'+(0.88*Math.pow(cover,1.4))+')';
+    g.fillRect(0,0,W,H);
   }
-  // the king descends onto the dais
+  // the king descends onto the floor
   if(ART.king){
-    const k=seg(t,3350,4300);
+    const k=seg(t,3150,4450);
     if(k>0){
-      const p=easeOut(k);
-      const kh=H*0.36, kw=kh*ART.king.width/ART.king.height;
-      const landY=H*0.40;
-      let yy=lerp(-kh*0.9,landY,p);
-      if(k>=1){const s2=t-4300;yy-=Math.sin(s2/120)*14*Math.exp(-s2/280)}
+      const p2=easeInOut(k);
+      const kh=H*0.40, kw=kh*ART.king.width/ART.king.height;
+      const landY=H*0.42;
+      let yy=lerp(-kh*0.80,landY,p2);
+      if(k>=1){const s2=t-4450;yy-=Math.sin(s2/120)*12*Math.exp(-s2/300)}
       const dx2=W/2-kw/2;
-      // dais platform + glow
-      const dy2=landY+kh*0.94;
-      g.globalCompositeOperation='lighter';
-      g.fillStyle=radial(W/2,dy2,0,kw*0.95,[[0,'rgba(255,225,150,'+(0.38*p)+')'],[1,'rgba(255,200,90,0)']]);
-      g.fillRect(0,landY-40,W,H-landY+40);
-      g.globalCompositeOperation='source-over';
+      const floorY=landY+kh*0.95;
+      // king pre-tinted with the hall's warm light
+      const kwI=Math.ceil(kw),khI=Math.ceil(kh);
+      if(kc.width!==kwI||kc.height!==khI){kc.width=kwI;kc.height=khI}
+      kctx.setTransform(1,0,0,1,0,0);kctx.clearRect(0,0,kwI,khI);
+      kctx.drawImage(ART.king,0,0,kwI,khI);
+      kctx.globalCompositeOperation='source-atop';
+      const tg=kctx.createLinearGradient(0,0,kwI*0.5,khI);
+      tg.addColorStop(0,'rgba(255,216,145,0.26)');
+      tg.addColorStop(0.5,'rgba(255,190,110,0.14)');
+      tg.addColorStop(1,'rgba(110,60,150,0.12)');
+      kctx.fillStyle=tg;kctx.fillRect(0,0,kwI,khI);
+      kctx.globalCompositeOperation='source-over';
+      // floor reflection
       g.save();
-      g.globalAlpha=clamp(p*1.4,0,1);
-      const pw=kw*1.15,ph=pw*0.20;
-      g.beginPath();g.ellipse(W/2,dy2,pw/2,ph/2,0,0,6.283);
-      const pg=g.createLinearGradient(0,dy2-ph/2,0,dy2+ph/2);
-      pg.addColorStop(0,'#ffe9ab');pg.addColorStop(0.45,'#c99433');pg.addColorStop(1,'#6b420e');
-      g.fillStyle=pg;g.fill();
-      g.strokeStyle='rgba(255,246,218,0.85)';g.lineWidth=2;g.stroke();
-      g.globalAlpha=clamp(p*1.4,0,1)*0.5;
-      g.fillStyle='rgba(255,235,170,0.5)';
-      g.beginPath();g.ellipse(W/2,dy2-ph*0.45,pw*0.44,ph*0.30,0,0,6.283);g.fill();
+      g.beginPath();g.rect(0,floorY,W,H-floorY);g.clip();
+      g.globalAlpha=0.18*clamp(k*1.3,0,1);
+      g.translate(0,floorY*2);
+      g.scale(1,-0.62);
+      g.drawImage(kc,dx2,yy,kw,kh);
       g.restore();
-      g.globalAlpha=clamp(k*2,0,1);
-      g.drawImage(ART.king,dx2,yy,kw,kh);
+      // contact shadow
+      g.save();
+      g.globalAlpha=clamp(k*1.5,0,1);
+      const shk=0.45+0.55*p2;
+      g.fillStyle=radial(W/2,floorY,0,kw*0.55*shk,[[0,'rgba(18,4,28,'+(0.55*p2)+')'],[0.5,'rgba(18,4,28,'+(0.26*p2)+')'],[1,'rgba(18,4,28,0)']]);
+      g.beginPath();g.ellipse(W/2,floorY,kw*0.55*shk,kw*0.16*shk,0,0,6.283);g.fill();
+      g.restore();
+      // warm rim light from the hall behind him
+      g.globalCompositeOperation='lighter';
+      g.fillStyle=radial(W/2,yy+kh*0.45,0,kw*1.15,[[0,'rgba(255,220,150,'+(0.10*k)+')'],[1,'rgba(255,190,80,0)']]);
+      g.fillRect(W/2-kw,Math.max(0,yy),kw*2,kh*1.1);
+      g.globalCompositeOperation='source-over';
+      g.globalAlpha=clamp(k*2.4,0,1);
+      g.drawImage(kc,dx2,yy);
       g.globalAlpha=1;
-      // landing ring
-      const lr=1-seg(t,4250,4750);
-      if(t>4200&&lr>0.01){
+      // landing ring on the floor
+      const lr=1-seg(t,4400,4900);
+      if(t>4350&&lr>0.01){
         g.globalCompositeOperation='lighter';
-        g.strokeStyle='rgba(255,240,190,'+(0.6*lr)+')';g.lineWidth=10*lr+1;
-        g.beginPath();g.ellipse(W/2,landY+kh*0.94,(1-lr)*W*0.75,(1-lr)*W*0.26,0,0,6.283);g.stroke();
+        g.strokeStyle='rgba(255,240,190,'+(0.5*lr)+')';g.lineWidth=8*lr+1;
+        g.beginPath();g.ellipse(W/2,floorY,(1-lr)*W*0.70,(1-lr)*W*0.22,0,0,6.283);g.stroke();
         g.globalCompositeOperation='source-over';
       }
     }
